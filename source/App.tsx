@@ -58,7 +58,96 @@ const weekStart=(d=new Date())=>{let x=new Date(d);x.setDate(x.getDate()-((x.get
 function addDays(d:string,n:number){let x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);return dateString(x)}
 function clone<T,>(data:T):T{return JSON.parse(JSON.stringify(data))}
 function downloadCSV(workouts:Workout[]){const rows=[["Date","Workout","Duration (min)","Equipment","Muscle group","Exercise","Side","Set","Type","Weight (kg)","Reps","Notes"]];workouts.forEach(w=>w.exercises.forEach(e=>e.sets.forEach((s,i)=>rows.push([w.date,w.title,String(w.duration),e.equipment||"",e.group,e.name,e.side,String(i+1),s.type,String(s.kg),String(s.reps),w.notes]))));const csv=rows.map(r=>r.map(x=>'"'+x.replace(/"/g,'""')+'"').join(",")).join("\n");const url=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="gym-workouts.csv";a.click();URL.revokeObjectURL(url)}
+
+const equipmentCategories = [
+  {
+    "label": "Cables and pulley",
+    "options": [
+      "Adjustable cable",
+      "Cable crossover",
+      "Functional trainer",
+      "Lat pulldown",
+      "Seated cable row",
+      "Assisted pull-up / dip machine"
+    ]
+  },
+  {
+    "label": "Free weights",
+    "options": [
+      "Dumbbells",
+      "Barbell",
+      "EZ curl bar",
+      "Kettlebell",
+      "Weight plates",
+      "Bench",
+      "Squat rack",
+      "Power rack",
+      "Smith machine"
+    ]
+  },
+  {
+    "label": "Upper-body machines",
+    "options": [
+      "Chest press machine",
+      "Incline chest press",
+      "Pec deck / chest fly",
+      "Shoulder press machine",
+      "Lateral raise machine",
+      "Reverse fly machine",
+      "Seated row machine",
+      "Biceps curl machine",
+      "Triceps extension machine"
+    ]
+  },
+  {
+    "label": "Lower-body machines",
+    "options": [
+      "Leg press",
+      "Hack squat machine",
+      "Leg extension",
+      "Seated leg curl",
+      "Lying leg curl",
+      "Hip adduction machine",
+      "Hip abduction machine",
+      "Standing calf raise",
+      "Seated calf raise",
+      "Glute drive / hip thrust machine",
+      "Glute kickback machine"
+    ]
+  },
+  {
+    "label": "Core and bodyweight",
+    "options": [
+      "Abdominal crunch machine",
+      "Back extension machine",
+      "Ab wheel",
+      "Pull-up bar",
+      "Dip station",
+      "Resistance bands",
+      "Bodyweight"
+    ]
+  }
+];
+const equipmentPresets = equipmentCategories.flatMap(section=>section.options);
+const customEquipmentValue = "__custom_equipment_entry__";
+function EquipmentField({value,suggestions,onChange}:{value:string;suggestions:string[];onChange:(value:string)=>void}) {
+ const [manual,setManual]=useState(false);
+ const previous=[...new Set(suggestions)].filter(item=>item&&item!==customEquipmentValue&&!equipmentPresets.includes(item));
+ const known=[...equipmentPresets,...previous];
+ const isCustom=manual|| (!!value&&!known.includes(value));
+ return <>
+  <label>Equipment<select aria-label="Equipment" required value={isCustom?customEquipmentValue:value}
+    onChange={event=>{const selected=event.target.value;setManual(selected===customEquipmentValue);onChange(selected===customEquipmentValue?"":selected)}}>
+    <option value="" disabled>Select equipment</option>
+    {previous.length>0&&<optgroup label="Previously used">{previous.map(item=><option key={item} value={item}>{item}</option>)}</optgroup>}
+    {equipmentCategories.map(section=><optgroup key={section.label} label={section.label}>{section.options.map(item=><option key={item} value={item}>{item}</option>)}</optgroup>)}
+    <option value={customEquipmentValue}>Other / type my own</option>
+  </select></label>
+  {isCustom&&<label className="manual-wide">Custom equipment<input aria-label="Custom equipment" required type="text" maxLength={100} autoComplete="off" placeholder="e.g. Life Fitness adjustable cable" value={value} onChange={event=>onChange(event.target.value)}/></label>}
+ </>;
+}
 function App(){
+
  const [manualMuscle,setManualMuscle]=useState(false),[entry,setEntry]=useState<Entry>(initialEntry),[entryMessage,setEntryMessage]=useState(""),[entryError,setEntryError]=useState(""),[editing,setEditing]=useState<Record<string,boolean>>({});
  const [tab,setTab]=useState<Tab>("Dashboard"),[workouts,setWorkouts]=useState<Workout[]>([]),[draft,setDraft]=useState<Workout|null>(null),[loaded,setLoaded]=useState(false),[error,setError]=useState(""),[busy,setBusy]=useState(false),[toast,setToast]=useState(""),[picker,setPicker]=useState(false),[group,setGroup]=useState("All"),[query,setQuery]=useState(""),[custom,setCustom]=useState(""),[customGroup,setCustomGroup]=useState("Other"),[filter,setFilter]=useState(""),[selected,setSelected]=useState(""),[detail,setDetail]=useState<Workout|null>(null),[confirmDelete,setConfirmDelete]=useState<Workout|null>(null),[weekOffset,setWeekOffset]=useState(0);
  async function refresh(){try{const res=await localRequest("/api/workouts",{cache:"no-store"});const data=await res.json() as Workout[]|{error:string};if(!res.ok)throw new Error((data as {error:string}).error);setWorkouts(data as Workout[]);setError("");}catch(e){setError(e instanceof Error?e.message:"Could not load workouts.");}finally{setLoaded(true)}}
@@ -122,10 +211,10 @@ function App(){
  <div className="page-heading"><div><p className="eyebrow">WORKOUT JOURNAL</p><h1>Log workout</h1><p>Enter the equipment, exercise, weight, reps and number of sets.</p></div><button className="secondary" disabled={busy} onClick={()=>{if(!draft.exercises.length||window.confirm("Discard this unsaved workout?")){setDraft(blankWorkout());setManualMuscle(false);setEntry(initialEntry());setEntryMessage("");setEntryError("");setEditing({});setToast("New workout started.")}}}><Plus size={18}/> New</button></div>
  <section className="panel session-details"><h2>Session details</h2><div className="field-grid"><label>Workout name<input maxLength={100} value={draft.title} onChange={e=>update({title:e.target.value})} placeholder="e.g. Arms and legs"/></label><label>Date<input type="date" value={draft.date} onChange={e=>update({date:e.target.value})}/></label><label>Duration (min)<input type="number" min="0" max="1440" inputMode="numeric" value={draft.duration} onChange={e=>update({duration:e.target.value})} placeholder="90"/></label></div></section>
  <section className="panel manual-panel" id="manual-entry">
- <div className="panel-head"><div><h2>Log sets</h2><p>Type the equipment and exercise, choose a muscle group, then enter weight, reps and sets.</p></div><button className="text-button" onClick={()=>setPicker(true)}>Exercise library <Search size={17}/></button></div>
+ <div className="panel-head"><div><h2>Log sets</h2><p>Choose equipment and a muscle group, type your exercise, then enter weight, reps and sets.</p></div><button className="text-button" onClick={()=>setPicker(true)}>Exercise library <Search size={17}/></button></div>
  <form onSubmit={ev=>{ev.preventDefault();addEntry()}}>
  <div className="manual-grid">
-  <label>Equipment<input aria-label="Equipment" required type="text" maxLength={100} list={equipmentSuggestions.length?"equipment-suggestions":undefined} autoComplete="off" placeholder="e.g. Life Fitness adjustable cable" value={entry.equipment} onChange={ev=>changeEntry({equipment:ev.target.value})}/><datalist id="equipment-suggestions">{equipmentSuggestions.map(v=><option key={v} value={v}/>)}</datalist></label>
+  <EquipmentField key={draft.id} value={entry.equipment} suggestions={equipmentSuggestions} onChange={equipment=>changeEntry({equipment})}/>
   <label>Muscle group<select aria-label="Muscle group" required value={manualMuscle?customMuscleValue:entry.group} onChange={ev=>{const value=ev.target.value;setManualMuscle(value===customMuscleValue);changeEntry({group:value===customMuscleValue?"":value})}}><option value="" disabled>Select muscle group</option>{muscleCategories.map(section=><optgroup key={section.label} label={section.label}>{section.options.map(([value,label])=><option key={value} value={value}>{label}</option>)}</optgroup>)}{groupSuggestions.length>0&&<optgroup label="Previously used">{groupSuggestions.map(g=><option key={g} value={g}>{g}</option>)}</optgroup>}<option value={customMuscleValue}>Other / type my own</option></select></label>
   {manualMuscle&&<label className="manual-wide">Custom muscle group<input aria-label="Custom muscle group" required type="text" maxLength={80} autoComplete="off" placeholder="e.g. Brachioradialis" value={entry.group} onChange={ev=>changeEntry({group:ev.target.value})}/></label>}
   <label className="manual-wide">Training / exercise<input aria-label="Training / exercise" required type="text" maxLength={100} list={nameSuggestions.length?"exercise-suggestions":undefined} autoComplete="off" placeholder="e.g. Single-arm cable pushdown" value={entry.name} onChange={ev=>changeEntry({name:ev.target.value})}/><datalist id="exercise-suggestions">{nameSuggestions.map(v=><option key={v} value={v}/>)}</datalist></label>
