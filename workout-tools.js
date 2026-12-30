@@ -1,4 +1,5 @@
 // Local-only training controls. Uses the same bundled React runtime as Gym Log.
+import {sameV4Exercise} from './v4-tools.js';
 import { i as react } from './assets/framework-D_rUT4EX.js';
 const {createElement:h,useState,useEffect}=react();
 const presets=['EnergyOne SAFRA Choa Chu Kang','EnergyOne SAFRA Punggol','EnergyOne SAFRA Tampines','Home gym'];
@@ -39,7 +40,7 @@ export function GymFilter({workouts,value,onChange}){
 }
 export function matchingExercise(w,entry){
   if(!w||!entry||!norm(entry.equipment)||!norm(entry.group)||!norm(entry.name))return null;
-  return w.exercises.find(e=>norm(e.equipment)===norm(entry.equipment)&&norm(e.group)===norm(entry.group)&&norm(e.name)===norm(entry.name)&&e.side===entry.side)||null;
+  return w.exercises.find(e=>sameV4Exercise(e,entry))||null;
 }
 const validSet=s=>s&&s.kg!==''&&s.reps!==''&&Number.isFinite(Number(s.kg))&&Number(s.kg)>=0&&Number.isInteger(Number(s.reps))&&Number(s.reps)>0;
 export function lastDraftSet(draft,entry){

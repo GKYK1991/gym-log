@@ -1,3 +1,4 @@
+import {cleanSetup,setupOf,setupIdentity} from './v4-tools.js';
 // All personal workout records remain in this browser's local storage.
 // No API, network request, account, Firebase or other service is required.
 export const STORAGE_KEY = 'gerald-gym-log:v1:workouts';
@@ -20,7 +21,7 @@ export function validateWorkout(w) {
   const exerciseIds = new Set();
   const exercises = w.exercises.map(e=>{
     if (!e || !isText(e.id,100,1) || exerciseIds.has(e.id) || !isText(e.name,100,1) ||
-        !isText(e.group,80,1) || (e.equipment!=null&&!isText(e.equipment,100)) ||
+        !isText(e.group,80,1) || (e.emphasis!=null&&!isText(e.emphasis,80)) || (e.equipment!=null&&!isText(e.equipment,100)) ||
         !sides.includes(e.side) || !Array.isArray(e.sets) || !e.sets.length || e.sets.length>100)
       fail('Invalid exercise: check its name, muscle group, side and sets.');
     exerciseIds.add(e.id);
@@ -29,7 +30,7 @@ export function validateWorkout(w) {
         fail('Invalid set: weight must be 0–10,000 kg and reps must be a positive whole number.');
       return {kg:s.kg,reps:s.reps,type:s.type,...(s.rpe!=null&&s.rpe!==""?{rpe:s.rpe}:{})};
     });
-    return {id:e.id,name:e.name,group:e.group,equipment:e.equipment||'',side:e.side,sets};
+    return {id:e.id,name:e.name,group:e.group,equipment:e.equipment||'',side:e.side,...(e.emphasis?.trim()?{emphasis:e.emphasis.trim()}:{}),...setupOf(e.setup),sets};
   });
   return {id:w.id,date:w.date,title:w.title,duration:w.duration,notes:w.notes,...(w.location?.trim()?{location:w.location.trim()}:{}),exercises};
 }
@@ -73,8 +74,8 @@ export async function localRequest(path,options={}) {
     fail('Unsupported local operation.');
   } catch(e) {return {ok:false,json:async()=>({error:e.message||'Storage error.'})};}
 }
-export function backupJSON(records) {
-  return JSON.stringify({format:FORMAT,version:1,exportedAt:new Date().toISOString(),workouts:validateWorkouts(records)},null,2);
+export function backupJSON(records,favourites,resources,extras={}) {
+  return JSON.stringify({format:FORMAT,version:1,exportedAt:new Date().toISOString(),workouts:validateWorkouts(records),...(Array.isArray(favourites)?{favourites}:{} ),...(Array.isArray(resources)?{resources}:{}),...(Array.isArray(extras.profiles)?{profiles:extras.profiles}:{}),...(Array.isArray(extras.routines)?{routines:extras.routines}:{}),...(extras.preferences?{preferences:extras.preferences}:{})},null,2);
 }
 export function parseBackup(text) {
   let data;
@@ -105,40 +106,51 @@ export function parseCSV(text) {
 export function parseGymCSV(text) {
   const rows=parseCSV(text);
   const expected=['Date','Workout','Duration (min)','Equipment','Muscle group','Exercise','Side','Set','Type','Weight (kg)','Reps','Notes'];
-  const extended=rows[0]?.length===14&&rows[0][12]==='Gym location'&&rows[0][13]==='RPE';
+  const extended=[14,15,21,23].includes(rows[0]?.length)&&rows[0][12]==='Gym location'&&rows[0][13]==='RPE';
+  const withEmphasis=extended&&rows[0].length>=15&&rows[0][14]==='Muscle emphasis';
+  const setupHeaders=['Machine / model','Attachment','Pulley height','Pulleys used','Pulley ratio','Weight basis'];
+  const withSetup=withEmphasis&&[21,23].includes(rows[0].length)&&setupHeaders.every((v,i)=>v===rows[0][15+i]);
+  const withIds=withSetup&&rows[0].length===23&&rows[0][21]==='Workout ID'&&rows[0][22]==='Exercise ID';
+  if(rows[0]?.length===23&&!withIds)fail('Invalid workout or exercise ID columns.');
+  if([21,23].includes(rows[0]?.length)&&!withSetup)fail('Invalid equipment setup columns.');
+  if(rows[0]?.length===15&&!withEmphasis)fail('Invalid muscle emphasis column.');
   if(!rows.length || expected.some((v,i)=>rows[0][i]!==v) || (!extended&&rows[0].length!==expected.length))
     fail('Use a CSV exported by Gym Log (original or extended columns).');
   const workouts=[];let workout,exercise,sessionKey,exerciseKey;
   for(const row of rows.slice(1)){
-    if(row.length!==(extended?14:12))fail('Invalid CSV row: unexpected column count.');
-    const [date,title,duration,equipment,group,name,side,setNumber,type,kg,reps,notes,location="",rpe=""]=row;
-    const wk=JSON.stringify([date,title,duration,notes,location]),ek=JSON.stringify([equipment,group,name,side]);
+    if(row.length!==(withIds?23:withSetup?21:withEmphasis?15:extended?14:12))fail('Invalid CSV row: unexpected column count.');
+    const [date,title,duration,equipment,group,name,side,setNumber,type,kg,reps,notes,location="",rpe="",emphasis="",machine="",attachment="",height="",pulleys="",ratio="",weightBasis="",workoutId="",exerciseId=""]=row;
+    if(withIds&&(!isText(workoutId,100,1)||!isText(exerciseId,100,1)))fail("CSV has missing or invalid record IDs.");
+    const setup=cleanSetup({machine,attachment,height,pulleys,ratio,weightBasis});
+    const wk=JSON.stringify([date,title,duration,notes,location]),ek=JSON.stringify([equipment,group,name,side,emphasis,setupIdentity(setup)]);
     const n=Number(setNumber);
     if(!setNumber.trim()||!kg.trim()||!reps.trim()||!Number.isInteger(n)||n<1)fail('CSV contains an invalid set.');
-    if(!workout||sessionKey!==wk||(n===1&&workout.exercises.some(e=>JSON.stringify([e.equipment,e.group,e.name,e.side])===ek))){
-      workout={id:id(),date,title,duration:duration===''?0:Number(duration),notes,...(location?{location}:{}),exercises:[]};
+    if(withIds&&workout?.id===workoutId&&sessionKey!==wk)fail("CSV session details conflict for the same workout ID.");
+    if(!workout||(withIds?workout.id!==workoutId:sessionKey!==wk||(n===1&&workout.exercises.some(e=>JSON.stringify([e.equipment,e.group,e.name,e.side,e.emphasis||"",setupIdentity(e.setup)])===ek)))){
+      workout={id:withIds?workoutId:id(),date,title,duration:duration===''?0:Number(duration),notes,...(location?{location}:{}),exercises:[]};
       workouts.push(workout);sessionKey=wk;exercise=null;exerciseKey=null;
     }
-    if(!exercise||exerciseKey!==ek||n===1){
+    if(withIds&&exercise?.id===exerciseId&&exerciseKey!==ek)fail("CSV exercise details conflict for the same exercise ID.");
+    if(!exercise||(withIds?exercise.id!==exerciseId:exerciseKey!==ek||n===1)){
       if(n!==1)fail('CSV set numbering must start at 1 for each exercise.');
-      exercise={id:id(),equipment,group,name,side,sets:[]};workout.exercises.push(exercise);exerciseKey=ek;
+      exercise={id:withIds?exerciseId:id(),equipment,group,name,side,...(emphasis?{emphasis}:{}),...setupOf(setup),sets:[]};workout.exercises.push(exercise);exerciseKey=ek;
     }
     if(n!==exercise.sets.length+1)fail('CSV contains a missing or duplicate set number.');
     exercise.sets.push({type,kg:Number(kg),reps:Number(reps),...(rpe.trim()?{rpe:Number(rpe)}:{})});
   }
-  return validateWorkouts(workouts);
+  const result=validateWorkouts(workouts);Object.defineProperty(result,"hasStableIds",{value:withIds});return result;
 }
 function signature(w){
-  return JSON.stringify([w.date,w.title,w.duration,w.notes,w.location||"",w.exercises.map(e=>[e.equipment||'',e.group,e.name,e.side,e.sets.map(s=>[s.kg,s.reps,s.type,s.rpe??null])])]);
+  return JSON.stringify([w.date,w.title,w.duration,w.notes,w.location||"",w.exercises.map(e=>[e.equipment||'',e.group,e.name,e.side,e.emphasis||'',setupIdentity(e.setup),e.sets.map(s=>[s.kg,s.reps,s.type,s.rpe??null])])]);
 }
 // Merge without replacing existing workouts: duplicate IDs or identical content
 // are skipped, so an accidental repeated import doesn't duplicate records.
-export function mergeWorkouts(incoming,storage=globalThis.localStorage) {
+export function mergeWorkouts(incoming,storage=globalThis.localStorage,options={}) {
   const prior=readWorkouts(storage);const next=[...prior];let added=0,skipped=0;
   const ids=new Set(prior.map(w=>w.id));const sigs=new Set(prior.map(signature));
   for(const w of validateWorkouts(incoming)){
     const sig=signature(w);
-    if(ids.has(w.id)||sigs.has(sig)){skipped++;continue;}
+    if(ids.has(w.id)||(options.dedupeContent!==false&&sigs.has(sig))){skipped++;continue;}
     ids.add(w.id);sigs.add(sig);next.push(w);added++;
   }
   if(added)writeWorkouts(next,storage);

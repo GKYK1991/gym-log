@@ -1,0 +1,5 @@
+node_modules/
+*.log
+gym-log-backup-*.json
+gym-workouts*.csv
+.DS_Store
