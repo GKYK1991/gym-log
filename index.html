@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#111613"><meta name="description" content="Gym Log V4.1 — local workout journal"><title>Gym Log V4.1</title><style>*{box-sizing:border-box} :root{color-scheme:dark;--bg:#111613;--panel:#1b211e;--panel2:#202824;--border:#303b34;--text:#f1f5ef;--muted:#a1aea5;--accent:#cafa66;--accent-ink:#1b2911;--sidebar:#161c18} body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.5} button,input,select,textarea{font:inherit} button{cursor:pointer;color:inherit;background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,color .15s,border-color .15s;white-space:nowrap} button:disabled{opacity:.4;cursor:not-allowed} button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px} h1,h2,h3,p{margin:0} h1{font-size:2.2rem;letter-spacing:-.075rem;line-height:1.14} h2{font-size:1.18rem;letter-spacing:-.025rem} h3{font-size:1.055rem;line-height:1.4} p{color:var(--muted)} .shell{min-height:100vh;display:flex}.sidebar{width:238px;flex:none;position:fixed;inset:0 auto 0 0;background:var(--sidebar);border-right:1px solid var(--border);padding:30px 20px 20px;display:flex;flex-direction:column;z-index:8}.brand{display:flex;align-items:center;gap:12px;padding:0 8px;font-size:1.48rem;font-weight:820;line-height:1.1;letter-spacing:-.06rem}.brand-icon{height:43px;width:43px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--accent);color:#14200f;border-radius:11px}.brand span,.mobile-brand span{color:var(--accent)}.brand small{display:block;color:var(--muted);font-size:.62rem;letter-spacing:.095rem;font-weight:600;margin-top:6px}.nav-label{font-size:.72rem;letter-spacing:.1rem;color:#859389;font-weight:700;margin:50px 12px 13px}.sidebar nav{display:grid;gap:5px}.nav-item{display:flex;justify-content:flex-start;padding:12px 13px;border-radius:9px;font-size:.94rem;color:#b3c0b6;font-weight:550}.nav-item:hover{background:#253028}.nav-item.selected{background:#cafa6618;color:var(--accent);font-weight:700;box-shadow:inset 3px 0 var(--accent)}.sidebar-bottom{margin-top:auto}.goal-card{display:flex;flex-direction:column;gap:6px;padding:17px;border:1px solid #3a4a3e;border-radius:13px;background:linear-gradient(145deg,#28372a,#202923);margin-bottom:22px}.goal-card svg{color:var(--accent);margin-bottom:2px}.goal-card strong{font-size:.9rem}.goal-card span{font-size:.81rem;color:var(--muted)}.small-progress,.meter{height:6px;background:#3a443a;border-radius:99px;overflow:hidden;margin-top:7px}.small-progress i,.meter i{display:block;height:100%;background:var(--accent);border-radius:99px}.profile{border-top:1px solid var(--border);padding:19px 3px 0;display:flex;align-items:center;gap:11px}.avatar{display:grid;place-items:center;height:37px;width:37px;border-radius:50%;background:#53664c;color:#e2f1dc;font-weight:700}.profile strong,.profile small{display:block;font-size:.84rem}.profile small{color:var(--muted);font-size:.75rem}main{margin-left:238px;width:calc(100% - 238px);min-width:0}.topbar{height:78px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:24px;justify-content:space-between;padding:0 36px;background:var(--bg);position:sticky;top:0;z-index:5}.breadcrumb{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:.89rem}.breadcrumb strong{color:var(--text);font-weight:600}.topdate{display:flex;align-items:center;gap:8px;margin-left:auto;color:var(--muted);font-size:.9rem}.primary,.secondary,.delete-btn{padding:12px 18px;border-radius:9px;font-weight:750;min-height:43px}.primary{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent)}.primary:hover:not(:disabled){background:#ddff9b;border-color:#ddff9b}.secondary{background:#242c27;border:1px solid #3d4b41;color:#e4ebe5}.secondary:hover:not(:disabled){background:#303d32}.primary.small,.secondary.small{padding:8px 14px;min-height:40px;font-size:.875rem}.mobile-brand,.mobile-nav{display:none}.content{max-width:1500px;margin:auto;padding:30px 36px 14px}.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 85% 65%,#4c6036 0%,#303e2c 38%,#242e25 76%);border:1px solid #43543d;border-radius:16px;padding:34px;min-height:260px;display:flex;align-items:center}.hero-content{position:relative;z-index:2}.eyebrow{font-size:.77rem;font-weight:800;letter-spacing:.105rem;color:#a5be99;display:flex;align-items:center;gap:8px;margin-bottom:12px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent)}.hero h1{font-size:clamp(2.3rem,3.6vw,3.75rem);line-height:1.05;letter-spacing:-.155rem}.hero h1 em{font-style:normal;color:var(--accent)}.hero-content>p:not(.eyebrow){margin:15px 0 22px;color:#c0cfbb}.hero-art{position:absolute;right:6%;width:35%;height:100%;top:0;display:flex;align-items:center;justify-content:center;transform:rotate(-21deg);color:#b3e36e}.hero-art>svg{width:74%;height:74%;opacity:.80;filter:drop-shadow(0 12px 18px #16201370)}.ring{position:absolute;width:90%;aspect-ratio:1;border:1px solid #cafa662b;border-radius:50%;transform:rotate(21deg)}.ring2{width:115%;border-color:#cafa6617}.section-line{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 15px}.section-line h2{font-size:1.25rem}.week-switch{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:.875rem}.week-switch button{height:31px;width:31px;border:1px solid var(--border);border-radius:7px;background:var(--panel)}.week-switch button:hover:not(:disabled){background:#343e35}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.stats.three{grid-template-columns:repeat(3,minmax(0,1fr))}.stat,.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px}.stat{padding:17px 18px;min-height:137px;display:flex;flex-direction:column;gap:11px;min-width:0}.stat-label{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:.875rem;white-space:normal}.stat-label svg{color:#b9d2ae;flex:none}.stat-value{font-size:clamp(1.75rem,2.8vw,2.4rem);font-weight:800;line-height:1.12;letter-spacing:-.05rem;overflow-wrap:anywhere}.stat-value span{font-weight:500;color:var(--muted);font-size:.95rem;letter-spacing:0}.stat small{font-size:.78rem;color:var(--muted);margin-top:auto}.stat .meter{margin:0}.dashboard-grid{display:grid;grid-template-columns:1.14fr 1fr;gap:16px;margin-bottom:20px}.panel{padding:22px;min-width:0;margin-bottom:18px}.dashboard-grid .panel{margin-bottom:0}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:19px}.panel-head p{font-size:.86rem;margin-top:3px}.panel-head>svg{color:var(--muted)}.week-chart{height:180px;display:flex;gap:16px;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:13px}.day-column{display:flex;flex-direction:column;align-items:center;flex:1;font-size:.79rem;color:var(--muted);gap:6px}.bar-number{color:var(--text);font-weight:600}.bar-track{display:flex;align-items:flex-end;height:100%;width:100%;max-width:42px;background:#202a23;border-radius:5px;overflow:hidden}.bar{width:100%;background:#3d4c40;border-radius:5px}.bar.active{background:var(--accent)}.today{color:var(--accent);font-weight:700}.chart-footer{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem;margin-top:12px;gap:6px}.chart-footer i{width:9px;height:9px;background:var(--accent);display:inline-block;border-radius:50%;margin-right:5px}.empty{padding:35px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}.empty svg{color:#91aa8a}.empty strong{font-size:1.08rem}.empty p{font-size:.91rem;max-width:420px}.small-empty{min-height:200px;justify-content:center;padding:12px}.small-empty p{font-size:.85rem}.text-button{color:var(--accent);font-size:.85rem;font-weight:700;padding:5px}.text-button:hover{color:#e9ffb7}.recent .panel-head{margin-bottom:6px}.workout-row{width:100%;text-align:left;justify-content:flex-start;background:transparent;padding:15px 0;border-top:1px solid var(--border);gap:14px;white-space:normal}.workout-row:hover{background:#232d25}.row-date{width:49px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#29362b;border-radius:8px;flex:none}.row-date strong{font-size:1.15rem;line-height:1.1;color:var(--accent)}.row-date span,.row-main span,.row-volume span{font-size:.77rem;color:var(--muted);display:block}.row-main{flex:1;min-width:0;overflow-wrap:anywhere}.row-main strong{font-size:.95rem}.row-volume{text-align:right;min-width:72px}.row-volume strong{font-size:.98rem}.workout-row>svg{color:var(--muted);flex:none}.muscle-list{display:grid;gap:13px}.muscle-row>div:first-child{display:flex;justify-content:space-between;font-size:.84rem;gap:8px}.muscle-row strong{color:var(--muted);font-weight:500}.muscle-track{margin-top:5px;height:7px;border-radius:8px;overflow:hidden;background:#313a34}.muscle-track i{display:block;height:100%;border-radius:8px}.page-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:9px 0 25px}.page-heading p:not(.eyebrow){margin-top:8px}.field-grid{display:grid;grid-template-columns:1.5fr 1fr .75fr;gap:16px;margin-top:17px}label{display:flex;flex-direction:column;gap:7px;font-size:.875rem;color:#c3cfc4;font-weight:600}input,select,textarea{min-width:0;width:100%;color:var(--text);background:#111914;border:1px solid #3c4a40;border-radius:8px;padding:10px 12px;outline:none;min-height:44px;font-size:1rem}input::placeholder,textarea::placeholder{color:#738176}select{appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ba99e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}textarea{resize:vertical;margin-top:12px;font-size:.95rem}.count-label{font-size:.78rem;background:#354435;color:#cafb65;border-radius:20px;padding:3px 9px;vertical-align:middle;margin-left:6px}.templates{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:3px}.templates .secondary{font-size:.85rem;padding:8px 14px}.exercise-head{display:flex;gap:12px;align-items:center;margin-bottom:15px}.exercise-icon{height:40px;width:40px;display:grid;place-items:center;border-radius:9px;flex-shrink:0}.exercise-title{flex:1}.exercise-title span{color:var(--muted);font-size:.8rem}.icon-button{border:1px solid transparent;border-radius:7px;min-height:34px;min-width:34px;color:#a9b8ad;padding:5px}.icon-button:hover:not(:disabled){background:#344037;color:#fff}.icon-button.danger:hover{color:#ff8e8e}.side-select{display:flex;gap:6px;align-items:center;margin-bottom:17px}.side-select>span{font-size:.82rem;color:var(--muted);margin-right:6px}.side-select button,.chips button{font-size:.82rem;color:var(--muted);background:#222c25;border:1px solid #3b493e;border-radius:7px;padding:6px 13px}.side-select .side-active,.chips button.active{color:var(--accent);border-color:#829c4e;background:#cafa6611}.set-row{display:grid;grid-template-columns:42px 1.1fr 1fr 1fr 36px;align-items:center;gap:9px;margin:8px 0}.set-row input,.set-row select{height:43px;font-size:.93rem}.table-label{font-size:.78rem;color:var(--muted);font-weight:650}.set-index{display:grid;place-items:center;border-radius:6px;background:#2e3930;height:33px;width:30px;font-size:.85rem;color:#c9d7c9}.add-set{width:100%;border:1px dashed #53634f;border-radius:8px;padding:10px;color:var(--accent);margin-top:9px;font-weight:700;font-size:.88rem}.add-set:hover{background:#263426}.save-footer{position:sticky;bottom:12px;z-index:3;margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;border:1px solid #567045;border-radius:12px;background:#263326;box-shadow:0 12px 30px #0005}.save-footer span{display:block;color:#b1c2af;font-size:.85rem;margin-top:3px}.search{display:flex;align-items:center;gap:8px;min-width:0;border:1px solid #3c4a40;border-radius:8px;background:#131b16;padding:0 11px;color:var(--muted)}.search input{border:0;background:transparent;padding:8px 0;min-height:40px;font-size:.9rem;flex:1;outline:none}.search.full{margin:0 0 12px}.exercise-select{max-width:520px}.progress-table{margin-top:15px}.progress-tr{display:grid;grid-template-columns:1.3fr 1fr .6fr 1fr;gap:8px;padding:12px 4px;border-top:1px solid var(--border);font-size:.9rem}.progress-tr.table-label{font-size:.78rem}.graph-scroll{overflow-x:auto}.graph{width:100%;min-width:400px;height:auto;display:block}.overlay{position:fixed;inset:0;z-index:30;background:#070b08b9;backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:18px}.modal{width:min(570px,100%);max-height:90dvh;overflow:auto;display:flex;flex-direction:column;background:#1d2620;border:1px solid #485b4a;border-radius:16px;padding:23px;box-shadow:0 30px 90px #0008}.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:18px}.modal-head h2{font-size:1.45rem}.modal-head p{font-size:.9rem;margin-top:4px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.exercise-options{overflow-y:auto;max-height:330px;min-height:64px;flex:auto}.option{width:100%;text-align:left;justify-content:flex-start;gap:11px;border-top:1px solid var(--border);padding:11px 0;white-space:normal}.option:hover{background:#2d3a2e}.option>div:nth-child(2){flex:1}.option strong{display:block;font-size:.91rem}.option span{display:block;font-size:.76rem;color:var(--muted)}.option>svg{color:var(--accent);flex-shrink:0}.custom{border-top:1px solid var(--border);padding-top:15px;margin-top:12px}.custom>strong{font-size:.86rem}.custom>div{display:grid;grid-template-columns:1fr 125px auto;gap:7px;margin-top:8px}.detail-body{overflow:auto}.detail-ex{border-top:1px solid var(--border);padding:14px 0}.detail-ex p{font-size:.85rem;margin-bottom:7px}.detail-set{display:flex;justify-content:space-between;padding:7px 8px;background:#29352b;margin:4px 0;border-radius:6px;font-size:.86rem}.detail-set span{color:var(--muted)}.modal-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:16px}.modal.confirm{max-width:420px}.modal.confirm p{margin-top:10px}.delete-btn{background:#b84242;color:white}.delete-btn:hover{background:#c85353}.alert,.toast{padding:12px 15px;border-radius:9px;margin-bottom:18px;font-size:.9rem;display:flex;align-items:center;gap:10px;justify-content:space-between}.alert{background:#471f1d;border:1px solid #9b5e56;color:#ffc9c6}.alert button{color:#ffdedb;text-decoration:underline}.toast{background:#284c2e;border:1px solid #4e9058;color:#d7f8d2;justify-content:flex-start}.muted{color:var(--muted)}footer{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;color:#839286;font-size:.75rem;margin:27px 0 12px}footer span{color:#607263}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#111613"><meta name="description" content="Gym Log V5 — local workout journal"><title>Gym Log V5</title><style>*{box-sizing:border-box} :root{color-scheme:dark;--bg:#111613;--panel:#1b211e;--panel2:#202824;--border:#303b34;--text:#f1f5ef;--muted:#a1aea5;--accent:#cafa66;--accent-ink:#1b2911;--sidebar:#161c18} body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.5} button,input,select,textarea{font:inherit} button{cursor:pointer;color:inherit;background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,color .15s,border-color .15s;white-space:nowrap} button:disabled{opacity:.4;cursor:not-allowed} button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px} h1,h2,h3,p{margin:0} h1{font-size:2.2rem;letter-spacing:-.075rem;line-height:1.14} h2{font-size:1.18rem;letter-spacing:-.025rem} h3{font-size:1.055rem;line-height:1.4} p{color:var(--muted)} .shell{min-height:100vh;display:flex}.sidebar{width:238px;flex:none;position:fixed;inset:0 auto 0 0;background:var(--sidebar);border-right:1px solid var(--border);padding:30px 20px 20px;display:flex;flex-direction:column;z-index:8}.brand{display:flex;align-items:center;gap:12px;padding:0 8px;font-size:1.48rem;font-weight:820;line-height:1.1;letter-spacing:-.06rem}.brand-icon{height:43px;width:43px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--accent);color:#14200f;border-radius:11px}.brand span,.mobile-brand span{color:var(--accent)}.brand small{display:block;color:var(--muted);font-size:.62rem;letter-spacing:.095rem;font-weight:600;margin-top:6px}.nav-label{font-size:.72rem;letter-spacing:.1rem;color:#859389;font-weight:700;margin:50px 12px 13px}.sidebar nav{display:grid;gap:5px}.nav-item{display:flex;justify-content:flex-start;padding:12px 13px;border-radius:9px;font-size:.94rem;color:#b3c0b6;font-weight:550}.nav-item:hover{background:#253028}.nav-item.selected{background:#cafa6618;color:var(--accent);font-weight:700;box-shadow:inset 3px 0 var(--accent)}.sidebar-bottom{margin-top:auto}.goal-card{display:flex;flex-direction:column;gap:6px;padding:17px;border:1px solid #3a4a3e;border-radius:13px;background:linear-gradient(145deg,#28372a,#202923);margin-bottom:22px}.goal-card svg{color:var(--accent);margin-bottom:2px}.goal-card strong{font-size:.9rem}.goal-card span{font-size:.81rem;color:var(--muted)}.small-progress,.meter{height:6px;background:#3a443a;border-radius:99px;overflow:hidden;margin-top:7px}.small-progress i,.meter i{display:block;height:100%;background:var(--accent);border-radius:99px}.profile{border-top:1px solid var(--border);padding:19px 3px 0;display:flex;align-items:center;gap:11px}.avatar{display:grid;place-items:center;height:37px;width:37px;border-radius:50%;background:#53664c;color:#e2f1dc;font-weight:700}.profile strong,.profile small{display:block;font-size:.84rem}.profile small{color:var(--muted);font-size:.75rem}main{margin-left:238px;width:calc(100% - 238px);min-width:0}.topbar{height:78px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:24px;justify-content:space-between;padding:0 36px;background:var(--bg);position:sticky;top:0;z-index:5}.breadcrumb{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:.89rem}.breadcrumb strong{color:var(--text);font-weight:600}.topdate{display:flex;align-items:center;gap:8px;margin-left:auto;color:var(--muted);font-size:.9rem}.primary,.secondary,.delete-btn{padding:12px 18px;border-radius:9px;font-weight:750;min-height:43px}.primary{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent)}.primary:hover:not(:disabled){background:#ddff9b;border-color:#ddff9b}.secondary{background:#242c27;border:1px solid #3d4b41;color:#e4ebe5}.secondary:hover:not(:disabled){background:#303d32}.primary.small,.secondary.small{padding:8px 14px;min-height:40px;font-size:.875rem}.mobile-brand,.mobile-nav{display:none}.content{max-width:1500px;margin:auto;padding:30px 36px 14px}.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 85% 65%,#4c6036 0%,#303e2c 38%,#242e25 76%);border:1px solid #43543d;border-radius:16px;padding:34px;min-height:260px;display:flex;align-items:center}.hero-content{position:relative;z-index:2}.eyebrow{font-size:.77rem;font-weight:800;letter-spacing:.105rem;color:#a5be99;display:flex;align-items:center;gap:8px;margin-bottom:12px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent)}.hero h1{font-size:clamp(2.3rem,3.6vw,3.75rem);line-height:1.05;letter-spacing:-.155rem}.hero h1 em{font-style:normal;color:var(--accent)}.hero-content>p:not(.eyebrow){margin:15px 0 22px;color:#c0cfbb}.hero-art{position:absolute;right:6%;width:35%;height:100%;top:0;display:flex;align-items:center;justify-content:center;transform:rotate(-21deg);color:#b3e36e}.hero-art>svg{width:74%;height:74%;opacity:.80;filter:drop-shadow(0 12px 18px #16201370)}.ring{position:absolute;width:90%;aspect-ratio:1;border:1px solid #cafa662b;border-radius:50%;transform:rotate(21deg)}.ring2{width:115%;border-color:#cafa6617}.section-line{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 15px}.section-line h2{font-size:1.25rem}.week-switch{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:.875rem}.week-switch button{height:31px;width:31px;border:1px solid var(--border);border-radius:7px;background:var(--panel)}.week-switch button:hover:not(:disabled){background:#343e35}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.stats.three{grid-template-columns:repeat(3,minmax(0,1fr))}.stat,.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px}.stat{padding:17px 18px;min-height:137px;display:flex;flex-direction:column;gap:11px;min-width:0}.stat-label{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:.875rem;white-space:normal}.stat-label svg{color:#b9d2ae;flex:none}.stat-value{font-size:clamp(1.75rem,2.8vw,2.4rem);font-weight:800;line-height:1.12;letter-spacing:-.05rem;overflow-wrap:anywhere}.stat-value span{font-weight:500;color:var(--muted);font-size:.95rem;letter-spacing:0}.stat small{font-size:.78rem;color:var(--muted);margin-top:auto}.stat .meter{margin:0}.dashboard-grid{display:grid;grid-template-columns:1.14fr 1fr;gap:16px;margin-bottom:20px}.panel{padding:22px;min-width:0;margin-bottom:18px}.dashboard-grid .panel{margin-bottom:0}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:19px}.panel-head p{font-size:.86rem;margin-top:3px}.panel-head>svg{color:var(--muted)}.week-chart{height:180px;display:flex;gap:16px;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:13px}.day-column{display:flex;flex-direction:column;align-items:center;flex:1;font-size:.79rem;color:var(--muted);gap:6px}.bar-number{color:var(--text);font-weight:600}.bar-track{display:flex;align-items:flex-end;height:100%;width:100%;max-width:42px;background:#202a23;border-radius:5px;overflow:hidden}.bar{width:100%;background:#3d4c40;border-radius:5px}.bar.active{background:var(--accent)}.today{color:var(--accent);font-weight:700}.chart-footer{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem;margin-top:12px;gap:6px}.chart-footer i{width:9px;height:9px;background:var(--accent);display:inline-block;border-radius:50%;margin-right:5px}.empty{padding:35px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}.empty svg{color:#91aa8a}.empty strong{font-size:1.08rem}.empty p{font-size:.91rem;max-width:420px}.small-empty{min-height:200px;justify-content:center;padding:12px}.small-empty p{font-size:.85rem}.text-button{color:var(--accent);font-size:.85rem;font-weight:700;padding:5px}.text-button:hover{color:#e9ffb7}.recent .panel-head{margin-bottom:6px}.workout-row{width:100%;text-align:left;justify-content:flex-start;background:transparent;padding:15px 0;border-top:1px solid var(--border);gap:14px;white-space:normal}.workout-row:hover{background:#232d25}.row-date{width:49px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#29362b;border-radius:8px;flex:none}.row-date strong{font-size:1.15rem;line-height:1.1;color:var(--accent)}.row-date span,.row-main span,.row-volume span{font-size:.77rem;color:var(--muted);display:block}.row-main{flex:1;min-width:0;overflow-wrap:anywhere}.row-main strong{font-size:.95rem}.row-volume{text-align:right;min-width:72px}.row-volume strong{font-size:.98rem}.workout-row>svg{color:var(--muted);flex:none}.muscle-list{display:grid;gap:13px}.muscle-row>div:first-child{display:flex;justify-content:space-between;font-size:.84rem;gap:8px}.muscle-row strong{color:var(--muted);font-weight:500}.muscle-track{margin-top:5px;height:7px;border-radius:8px;overflow:hidden;background:#313a34}.muscle-track i{display:block;height:100%;border-radius:8px}.page-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:9px 0 25px}.page-heading p:not(.eyebrow){margin-top:8px}.field-grid{display:grid;grid-template-columns:1.5fr 1fr .75fr;gap:16px;margin-top:17px}label{display:flex;flex-direction:column;gap:7px;font-size:.875rem;color:#c3cfc4;font-weight:600}input,select,textarea{min-width:0;width:100%;color:var(--text);background:#111914;border:1px solid #3c4a40;border-radius:8px;padding:10px 12px;outline:none;min-height:44px;font-size:1rem}input::placeholder,textarea::placeholder{color:#738176}select{appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ba99e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}textarea{resize:vertical;margin-top:12px;font-size:.95rem}.count-label{font-size:.78rem;background:#354435;color:#cafb65;border-radius:20px;padding:3px 9px;vertical-align:middle;margin-left:6px}.templates{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:3px}.templates .secondary{font-size:.85rem;padding:8px 14px}.exercise-head{display:flex;gap:12px;align-items:center;margin-bottom:15px}.exercise-icon{height:40px;width:40px;display:grid;place-items:center;border-radius:9px;flex-shrink:0}.exercise-title{flex:1}.exercise-title span{color:var(--muted);font-size:.8rem}.icon-button{border:1px solid transparent;border-radius:7px;min-height:34px;min-width:34px;color:#a9b8ad;padding:5px}.icon-button:hover:not(:disabled){background:#344037;color:#fff}.icon-button.danger:hover{color:#ff8e8e}.side-select{display:flex;gap:6px;align-items:center;margin-bottom:17px}.side-select>span{font-size:.82rem;color:var(--muted);margin-right:6px}.side-select button,.chips button{font-size:.82rem;color:var(--muted);background:#222c25;border:1px solid #3b493e;border-radius:7px;padding:6px 13px}.side-select .side-active,.chips button.active{color:var(--accent);border-color:#829c4e;background:#cafa6611}.set-row{display:grid;grid-template-columns:42px 1.1fr 1fr 1fr 36px;align-items:center;gap:9px;margin:8px 0}.set-row input,.set-row select{height:43px;font-size:.93rem}.table-label{font-size:.78rem;color:var(--muted);font-weight:650}.set-index{display:grid;place-items:center;border-radius:6px;background:#2e3930;height:33px;width:30px;font-size:.85rem;color:#c9d7c9}.add-set{width:100%;border:1px dashed #53634f;border-radius:8px;padding:10px;color:var(--accent);margin-top:9px;font-weight:700;font-size:.88rem}.add-set:hover{background:#263426}.save-footer{position:sticky;bottom:12px;z-index:3;margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;border:1px solid #567045;border-radius:12px;background:#263326;box-shadow:0 12px 30px #0005}.save-footer span{display:block;color:#b1c2af;font-size:.85rem;margin-top:3px}.search{display:flex;align-items:center;gap:8px;min-width:0;border:1px solid #3c4a40;border-radius:8px;background:#131b16;padding:0 11px;color:var(--muted)}.search input{border:0;background:transparent;padding:8px 0;min-height:40px;font-size:.9rem;flex:1;outline:none}.search.full{margin:0 0 12px}.exercise-select{max-width:520px}.progress-table{margin-top:15px}.progress-tr{display:grid;grid-template-columns:1.3fr 1fr .6fr 1fr;gap:8px;padding:12px 4px;border-top:1px solid var(--border);font-size:.9rem}.progress-tr.table-label{font-size:.78rem}.graph-scroll{overflow-x:auto}.graph{width:100%;min-width:400px;height:auto;display:block}.overlay{position:fixed;inset:0;z-index:30;background:#070b08b9;backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:18px}.modal{width:min(570px,100%);max-height:90dvh;overflow:auto;display:flex;flex-direction:column;background:#1d2620;border:1px solid #485b4a;border-radius:16px;padding:23px;box-shadow:0 30px 90px #0008}.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:18px}.modal-head h2{font-size:1.45rem}.modal-head p{font-size:.9rem;margin-top:4px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.exercise-options{overflow-y:auto;max-height:330px;min-height:64px;flex:auto}.option{width:100%;text-align:left;justify-content:flex-start;gap:11px;border-top:1px solid var(--border);padding:11px 0;white-space:normal}.option:hover{background:#2d3a2e}.option>div:nth-child(2){flex:1}.option strong{display:block;font-size:.91rem}.option span{display:block;font-size:.76rem;color:var(--muted)}.option>svg{color:var(--accent);flex-shrink:0}.custom{border-top:1px solid var(--border);padding-top:15px;margin-top:12px}.custom>strong{font-size:.86rem}.custom>div{display:grid;grid-template-columns:1fr 125px auto;gap:7px;margin-top:8px}.detail-body{overflow:auto}.detail-ex{border-top:1px solid var(--border);padding:14px 0}.detail-ex p{font-size:.85rem;margin-bottom:7px}.detail-set{display:flex;justify-content:space-between;padding:7px 8px;background:#29352b;margin:4px 0;border-radius:6px;font-size:.86rem}.detail-set span{color:var(--muted)}.modal-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:16px}.modal.confirm{max-width:420px}.modal.confirm p{margin-top:10px}.delete-btn{background:#b84242;color:white}.delete-btn:hover{background:#c85353}.alert,.toast{padding:12px 15px;border-radius:9px;margin-bottom:18px;font-size:.9rem;display:flex;align-items:center;gap:10px;justify-content:space-between}.alert{background:#471f1d;border:1px solid #9b5e56;color:#ffc9c6}.alert button{color:#ffdedb;text-decoration:underline}.toast{background:#284c2e;border:1px solid #4e9058;color:#d7f8d2;justify-content:flex-start}.muted{color:var(--muted)}footer{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;color:#839286;font-size:.75rem;margin:27px 0 12px}footer span{color:#607263}
 @media(max-width:1100px){.sidebar{width:210px;padding-left:15px;padding-right:15px}main{margin-left:210px;width:calc(100% - 210px)}.content{padding:24px}.topbar{padding:0 24px}.stat{padding:14px}.stats{gap:10px}.stat-label{font-size:.79rem}.stat-value{font-size:1.9rem}.hero{padding:30px}}
 @media(max-width:850px){.sidebar{display:none}main{width:100%;margin-left:0}.topbar{height:67px;padding:0 20px;gap:12px}.breadcrumb{display:none}.mobile-brand{display:flex;align-items:center;gap:9px;letter-spacing:-.04rem;font-size:1.2rem}.mobile-brand .brand-icon{width:35px;height:35px;border-radius:8px}.topdate{font-size:.79rem}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;background:#1a231ddf;backdrop-filter:blur(18px);border-top:1px solid #39473c;justify-content:space-around;padding:8px 8px max(8px,env(safe-area-inset-bottom));height:auto}.mobile-nav button{flex:1;display:flex;flex-direction:column;gap:4px;font-size:.72rem;padding:4px 0;color:#a7b5aa}.mobile-nav button.active{color:var(--accent);font-weight:750}.content{padding-bottom:80px}.save-footer{bottom:75px}.hero-art{right:2%}}
 @media(max-width:540px){body{font-size:15px}.content{padding:16px 13px 82px}.topbar{padding:0 14px;height:61px}.topdate{display:none}.topbar .primary{margin-left:auto;font-size:.83rem;padding:8px 11px;min-height:37px}.hero{min-height:246px;padding:23px 20px}.hero h1{font-size:2.45rem;letter-spacing:-.1rem}.hero-art{width:44%;right:-6%;opacity:.55}.hero-content>p:not(.eyebrow){font-size:.86rem;max-width:245px}.section-line{margin:23px 0 12px}.section-line h2{font-size:1.13rem}.week-switch{font-size:.77rem;gap:4px}.week-switch button{width:27px;height:27px}.stats,.stats.three{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:14px}.stat{min-height:125px;padding:13px;gap:9px}.stat-label{font-size:.77rem;gap:6px}.stat-label svg{height:16px;width:16px}.stat-value{font-size:1.8rem}.stat small{font-size:.72rem}.dashboard-grid{grid-template-columns:1fr;gap:13px;margin-bottom:13px}.panel{padding:16px;margin-bottom:12px;border-radius:12px}.panel-head{margin-bottom:14px}.panel-head p{font-size:.8rem}.week-chart{height:165px;gap:12px}.empty{padding:28px 4px}.small-empty{min-height:135px}.hero .primary{font-size:.92rem}.page-heading{margin:6px 0 19px;align-items:flex-start;gap:8px}.page-heading h1{font-size:1.8rem}.page-heading p:not(.eyebrow){font-size:.85rem}.page-heading .secondary{min-height:36px;padding:7px 9px;font-size:.76rem;gap:4px}.page-heading .secondary svg{height:15px;width:15px}.eyebrow{font-size:.7rem;margin-bottom:7px}.field-grid{grid-template-columns:1fr 1fr;gap:12px}.field-grid label:first-child{grid-column:span 2}.field-grid label{font-size:.78rem}.field-grid input{font-size:16px;padding:9px}.set-row{grid-template-columns:25px 1fr .9fr .72fr 26px;gap:5px}.set-row select,.set-row input{font-size:16px;padding:8px 6px;min-height:41px}.set-row select{font-size:.81rem;padding-right:17px;background-position:right 2px center;background-size:13px}.table-label{font-size:.68rem}.set-index{width:24px;height:29px}.set-row .icon-button{min-width:25px;padding:2px}.save-footer{padding:11px 12px;gap:7px;bottom:72px}.save-footer strong{font-size:.84rem}.save-footer span{font-size:.77rem}.save-footer .primary{font-size:.82rem;padding:9px 11px;min-height:39px}.row-date{width:40px;height:45px}.workout-row{gap:9px}.row-main strong{font-size:.87rem}.row-main span,.row-volume span{font-size:.73rem}.row-volume strong{font-size:.89rem}.row-volume{min-width:61px}.workout-row>svg{width:15px}.search{max-width:180px;padding:0 8px}.search.full{max-width:none}.search input{font-size:16px}.modal{padding:16px;max-height:90dvh}.overlay{padding:9px}.modal-head h2{font-size:1.25rem}.custom>div{grid-template-columns:1fr 100px auto;gap:5px}.custom input,.custom select{padding:8px;font-size:.85rem}.custom select{padding-right:23px;background-position:right 6px center}.custom .primary{padding:6px 8px;gap:4px}.progress-tr{font-size:.78rem;gap:5px}.modal-actions .primary,.modal-actions .secondary{font-size:.84rem;padding:9px 12px}.modal-actions{justify-content:space-between}.toast,.alert{font-size:.84rem}}
@@ -146,6 +146,47 @@
 .v41-saved-row small{display:block;color:var(--muted);margin-top:3px}
 .v41-extra-guide{display:block;margin-top:5px}
 @media(max-width:600px){.v41-resource-grid{grid-template-columns:1fr}.v41-add-form label{flex-basis:100%}.v41-search label{flex-basis:100%}.v41-resources.compact{max-height:33vh}}
+
+/* V5 stable journal: optional setup, reusable plans and comparison tools */
+.v5-inline-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.v5-inline-head strong{font-size:14px}.v5-inline-head small{color:var(--muted);font-size:11px}
+.v5-setup{border:1px solid var(--border);border-radius:10px;background:var(--bg);padding:12px;margin:12px 0}
+.v5-setup-summary{color:var(--muted);font-size:12px;line-height:1.4;overflow-wrap:anywhere;margin:4px 0}
+.v5-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.v5-fields label{min-width:0}.v5-fields select,.v5-fields input{width:100%;min-width:0}
+.v5-wide{grid-column:1/-1}
+.v5-session-shortcuts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.v5-session-shortcuts>div{flex:1;min-width:165px}
+.v5-profile-guide{margin:8px 0;color:var(--muted);font-size:13px}.v5-profile-guide a,.v5-library-row a{color:var(--accent);text-decoration:none}.v5-profile-guide p,.v5-profile-note{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+.v5-modal{max-width:700px;max-height:90vh;display:flex;flex-direction:column}.v5-modal-body{overflow:auto;min-height:0;display:grid;gap:10px;padding:2px 2px 12px}
+.v5-list{display:grid;gap:9px;margin-top:12px}
+.v5-library-row{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;border:1px solid var(--border);background:var(--bg);border-radius:10px;padding:12px}
+.v5-library-row>div:first-child{min-width:0;overflow-wrap:anywhere}.v5-library-row strong{font-size:14px}.v5-library-row p,.v5-library-row small,.v5-routine-item small,.v5-routine-item p{font-size:12px;color:var(--muted);line-height:1.45}
+.v5-row-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap;flex-shrink:0}
+.v5-routine-item{border:1px solid var(--border);border-radius:8px;padding:10px;background:var(--bg)}
+.v5-picker-row{display:flex;gap:7px;align-items:end}.v5-picker-row label{flex:1;min-width:0}.v5-picker-row select{width:100%}
+.v5-comparison{border:1px solid #475d3a;background:#172219;border-radius:10px;padding:12px;margin:12px 0}
+.v5-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.v5-stat-compare{background:var(--bg);padding:10px;border-radius:8px;border:1px solid var(--border);display:grid;gap:4px}.v5-stat-compare>span,.v5-stat-compare small{font-size:12px;color:var(--muted)}.v5-stat-compare>strong{color:var(--accent);font-size:20px}
+.v5-compare-sets{display:flex;gap:4px;flex-wrap:wrap}.v5-compare-sets span{font-size:11px;padding:3px 6px;background:var(--panel);border-radius:5px;color:var(--muted)}
+.v5-edit-details{border:1px solid var(--border);border-radius:8px;padding:9px;margin:8px 0}.v5-edit-details summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.v5-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.v5-cal-label{font-size:11px;color:var(--muted);text-align:center;padding:6px 0}.v5-calendar button{min-height:40px;border:1px solid var(--border);border-radius:7px;background:var(--bg);font-variant-numeric:tabular-nums;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:3px;padding:6px 0;flex-wrap:wrap}
+.v5-calendar button:disabled{opacity:.6;cursor:default}.v5-calendar button.trained{border-color:#6c8c47;background:#283921;color:#d5ff9e;font-weight:700}.v5-calendar button small{font-size:10px;color:#c1e890;border-radius:8px;background:#374f28;padding:1px 4px}
+.v5-map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:660px;margin:auto}
+.v5-map-side{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.v5-map-side h3{font-size:13px;color:var(--muted);margin:3px 0}
+.v5-map-head{height:31px;width:28px;border:1px solid #4b5d50;border-radius:50%;background:#29342d}
+.v5-map-region{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-width:0;min-height:48px;text-align:center;padding:5px;background:#26302a;border:1px solid #39483d;border-radius:8px;color:#b6c5ba;font-size:11px;line-height:1.15}
+.v5-map-region strong{font-size:13px}.v5-map-region.hit{background:#304522;border-color:#74944d;color:#dcffad}
+.v5-map-shoulder,.v5-map-middle{width:53%}.v5-map-upper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:4px;width:100%}.v5-map-upper .v5-map-region{min-height:80px}
+.v5-map-legs{display:flex;width:66%;gap:4px}.v5-map-legs .v5-map-region{flex:1;min-height:57px;overflow-wrap:anywhere}
+.v5-map-legend,.v5-trend-legend{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:12px 0}
+.v5-map-legend span,.v5-trend-legend span{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.v5-map-legend i,.v5-trend-legend i{width:12px;height:12px;background:#26302a;border:1px solid #526453;border-radius:3px}.v5-map-legend i.hit{background:#719b45}
+.v5-chart-title{font-size:14px;margin:14px 0 10px;color:var(--muted)}
+.v5-trend-table{display:grid;gap:0;overflow:auto}.v5-trend-table>div{display:grid;grid-template-columns:minmax(90px,1.2fr) repeat(3,minmax(52px,1fr));gap:7px;padding:9px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted)}.v5-trend-table strong{color:var(--text)}
+.v5-history-actions{flex-wrap:wrap}
+@media(max-width:650px){.v5-fields{grid-template-columns:1fr}.v5-wide{grid-column:auto}.v5-library-row{flex-direction:column}.v5-row-actions{flex-shrink:1}.v5-modal{max-height:87dvh}.v5-map-grid{gap:9px}.v5-map-region{font-size:10px;padding:4px 2px}.v5-map-upper{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)}.v5-map-upper .v5-map-region{overflow-wrap:anywhere}.v5-map-legs{width:85%}.v5-map-shoulder,.v5-map-middle{width:66%}.v5-calendar button{min-height:38px}.v5-cal-label{font-size:10px}.v5-compare-grid{gap:6px}.v5-stat-compare{padding:8px}.v5-stat-compare>strong{font-size:17px}.v5-picker-row{align-items:center;flex-wrap:wrap}.v5-picker-row label{flex-basis:100%}.v5-session-shortcuts>div{flex-basis:100%}}
 </style></head><body>
 <!-- Third-party notices, bundled React and Lucide:
 React, React DOM and Scheduler (MIT)
@@ -216,7 +257,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -->
-<div id="root"><p style="padding:24px">Loading Gym Log V4.1…</p></div><noscript>Enable JavaScript to use Gym Log.</noscript><script type="module">
+<div id="root"><p style="padding:24px">Loading Gym Log V5…</p></div><noscript>Enable JavaScript to use Gym Log.</noscript><script type="module">
 const runtime=(()=>{var e=Object.create,t=Object.defineProperty,n=Object.getOwnPropertyDescriptor,r=Object.getOwnPropertyNames,i=Object.getPrototypeOf,a=Object.prototype.hasOwnProperty,o=(e,t)=>()=>(t||(e((t={exports:{}}).exports,t),e=null),t.exports),s=(e,n)=>{let r={};for(var i in e)t(r,i,{get:e[i],enumerable:!0});return n||t(r,Symbol.toStringTag,{value:`Module`}),r},c=(e,i,o,s)=>{if(i&&typeof i==`object`||typeof i==`function`)for(var c=r(i),l=0,u=c.length,d;l<u;l++)d=c[l],!a.call(e,d)&&d!==o&&t(e,d,{get:(e=>i[e]).bind(null,d),enumerable:!(s=n(i,d))||s.enumerable});return e},l=(n,r,a)=>(a=n==null?{}:e(i(n)),c(r||!n||!n.__esModule?t(a,`default`,{value:n,enumerable:!0}):a,n));return {n:s,r:l,t:o};})();
 const framework=(()=>{const e=runtime.t;var t=e((e=>{var t=Symbol.for(`react.transitional.element`),n=Symbol.for(`react.portal`),r=Symbol.for(`react.fragment`),i=Symbol.for(`react.strict_mode`),a=Symbol.for(`react.profiler`),o=Symbol.for(`react.consumer`),s=Symbol.for(`react.context`),c=Symbol.for(`react.forward_ref`),l=Symbol.for(`react.suspense`),u=Symbol.for(`react.memo`),d=Symbol.for(`react.lazy`),f=Symbol.for(`react.activity`),p=Symbol.iterator;function m(e){return typeof e!=`object`||!e?null:(e=p&&e[p]||e[`@@iterator`],typeof e==`function`?e:null)}var h={isMounted:function(){return!1},enqueueForceUpdate:function(){},enqueueReplaceState:function(){},enqueueSetState:function(){}},g=Object.assign,_={};function v(e,t,n){this.props=e,this.context=t,this.refs=_,this.updater=n||h}v.prototype.isReactComponent={},v.prototype.setState=function(e,t){if(typeof e!=`object`&&typeof e!=`function`&&e!=null)throw Error(`takes an object of state variables to update or a function which returns an object of state variables.`);this.updater.enqueueSetState(this,e,t,`setState`)},v.prototype.forceUpdate=function(e){this.updater.enqueueForceUpdate(this,e,`forceUpdate`)};function y(){}y.prototype=v.prototype;function b(e,t,n){this.props=e,this.context=t,this.refs=_,this.updater=n||h}var x=b.prototype=new y;x.constructor=b,g(x,v.prototype),x.isPureReactComponent=!0;var ee=Array.isArray;function te(){}var S={H:null,A:null,T:null,S:null},ne=Object.prototype.hasOwnProperty;function re(e,n,r){var i=r.ref;return{$$typeof:t,type:e,key:n,ref:i===void 0?null:i,props:r}}function ie(e,t){return re(e.type,t,e.props)}function C(e){return typeof e==`object`&&!!e&&e.$$typeof===t}function ae(e){var t={"=":`=0`,":":`=2`};return`$`+e.replace(/[=:]/g,function(e){return t[e]})}var oe=/\/+/g;function se(e,t){return typeof e==`object`&&e&&e.key!=null?ae(``+e.key):t.toString(36)}function ce(e){switch(e.status){case`fulfilled`:return e.value;case`rejected`:throw e.reason;default:switch(typeof e.status==`string`?e.then(te,te):(e.status=`pending`,e.then(function(t){e.status===`pending`&&(e.status=`fulfilled`,e.value=t)},function(t){e.status===`pending`&&(e.status=`rejected`,e.reason=t)})),e.status){case`fulfilled`:return e.value;case`rejected`:throw e.reason}}throw e}function le(e,r,i,a,o){var s=typeof e;(s===`undefined`||s===`boolean`)&&(e=null);var c=!1;if(e===null)c=!0;else switch(s){case`bigint`:case`string`:case`number`:c=!0;break;case`object`:switch(e.$$typeof){case t:case n:c=!0;break;case d:return c=e._init,le(c(e._payload),r,i,a,o)}}if(c)return o=o(e),c=a===``?`.`+se(e,0):a,ee(o)?(i=``,c!=null&&(i=c.replace(oe,`$&/`)+`/`),le(o,r,i,``,function(e){return e})):o!=null&&(C(o)&&(o=ie(o,i+(o.key==null||e&&e.key===o.key?``:(``+o.key).replace(oe,`$&/`)+`/`)+c)),r.push(o)),1;c=0;var l=a===``?`.`:a+`:`;if(ee(e))for(var u=0;u<e.length;u++)a=e[u],s=l+se(a,u),c+=le(a,r,i,s,o);else if(u=m(e),typeof u==`function`)for(e=u.call(e),u=0;!(a=e.next()).done;)a=a.value,s=l+se(a,u++),c+=le(a,r,i,s,o);else if(s===`object`){if(typeof e.then==`function`)return le(ce(e),r,i,a,o);throw r=String(e),Error(`Objects are not valid as a React child (found: `+(r===`[object Object]`?`object with keys {`+Object.keys(e).join(`, `)+`}`:r)+`). If you meant to render a collection of children, use an array instead.`)}return c}function ue(e,t,n){if(e==null)return e;var r=[],i=0;return le(e,r,``,``,function(e){return t.call(n,e,i++)}),r}function de(e){if(e._status===-1){var t=e._result;t=t(),t.then(function(t){(e._status===0||e._status===-1)&&(e._status=1,e._result=t)},function(t){(e._status===0||e._status===-1)&&(e._status=2,e._result=t)}),e._status===-1&&(e._status=0,e._result=t)}if(e._status===1)return e._result.default;throw e._result}var w=typeof reportError==`function`?reportError:function(e){if(typeof window.ErrorEvent==`function`){var t=new window.ErrorEvent(`error`,{bubbles:!0,cancelable:!0,message:typeof e==`object`&&e&&typeof e.message==`string`?String(e.message):String(e),error:e});if(!window.dispatchEvent(t))return}else if(typeof process==`object`&&typeof process.emit==`function`){process.emit(`uncaughtException`,e);return}console.error(e)},T={map:ue,forEach:function(e,t,n){ue(e,function(){t.apply(this,arguments)},n)},count:function(e){var t=0;return ue(e,function(){t++}),t},toArray:function(e){return ue(e,function(e){return e})||[]},only:function(e){if(!C(e))throw Error(`React.Children.only expected to receive a single React element child.`);return e}};e.Activity=f,e.Children=T,e.Component=v,e.Fragment=r,e.Profiler=a,e.PureComponent=b,e.StrictMode=i,e.Suspense=l,e.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE=S,e.__COMPILER_RUNTIME={__proto__:null,c:function(e){return S.H.useMemoCache(e)}},e.cache=function(e){return function(){return e.apply(null,arguments)}},e.cacheSignal=function(){return null},e.cloneElement=function(e,t,n){if(e==null)throw Error(`The argument must be a React element, but you passed `+e+`.`);var r=g({},e.props),i=e.key;if(t!=null)for(a in t.key!==void 0&&(i=``+t.key),t)!ne.call(t,a)||a===`key`||a===`__self`||a===`__source`||a===`ref`&&t.ref===void 0||(r[a]=t[a]);var a=arguments.length-2;if(a===1)r.children=n;else if(1<a){for(var o=Array(a),s=0;s<a;s++)o[s]=arguments[s+2];r.children=o}return re(e.type,i,r)},e.createContext=function(e){return e={$$typeof:s,_currentValue:e,_currentValue2:e,_threadCount:0,Provider:null,Consumer:null},e.Provider=e,e.Consumer={$$typeof:o,_context:e},e},e.createElement=function(e,t,n){var r,i={},a=null;if(t!=null)for(r in t.key!==void 0&&(a=``+t.key),t)ne.call(t,r)&&r!==`key`&&r!==`__self`&&r!==`__source`&&(i[r]=t[r]);var o=arguments.length-2;if(o===1)i.children=n;else if(1<o){for(var s=Array(o),c=0;c<o;c++)s[c]=arguments[c+2];i.children=s}if(e&&e.defaultProps)for(r in o=e.defaultProps,o)i[r]===void 0&&(i[r]=o[r]);return re(e,a,i)},e.createRef=function(){return{current:null}},e.forwardRef=function(e){return{$$typeof:c,render:e}},e.isValidElement=C,e.lazy=function(e){return{$$typeof:d,_payload:{_status:-1,_result:e},_init:de}},e.memo=function(e,t){return{$$typeof:u,type:e,compare:t===void 0?null:t}},e.startTransition=function(e){var t=S.T,n={};S.T=n;try{var r=e(),i=S.S;i!==null&&i(n,r),typeof r==`object`&&r&&typeof r.then==`function`&&r.then(te,w)}catch(e){w(e)}finally{t!==null&&n.types!==null&&(t.types=n.types),S.T=t}},e.unstable_useCacheRefresh=function(){return S.H.useCacheRefresh()},e.use=function(e){return S.H.use(e)},e.useActionState=function(e,t,n){return S.H.useActionState(e,t,n)},e.useCallback=function(e,t){return S.H.useCallback(e,t)},e.useContext=function(e){return S.H.useContext(e)},e.useDebugValue=function(){},e.useDeferredValue=function(e,t){return S.H.useDeferredValue(e,t)},e.useEffect=function(e,t){return S.H.useEffect(e,t)},e.useEffectEvent=function(e){return S.H.useEffectEvent(e)},e.useId=function(){return S.H.useId()},e.useImperativeHandle=function(e,t,n){return S.H.useImperativeHandle(e,t,n)},e.useInsertionEffect=function(e,t){return S.H.useInsertionEffect(e,t)},e.useLayoutEffect=function(e,t){return S.H.useLayoutEffect(e,t)},e.useMemo=function(e,t){return S.H.useMemo(e,t)},e.useOptimistic=function(e,t){return S.H.useOptimistic(e,t)},e.useReducer=function(e,t,n){return S.H.useReducer(e,t,n)},e.useRef=function(e){return S.H.useRef(e)},e.useState=function(e){return S.H.useState(e)},e.useSyncExternalStore=function(e,t,n){return S.H.useSyncExternalStore(e,t,n)},e.useTransition=function(){return S.H.useTransition()},e.version=`19.2.6`})),n=e(((e,n)=>{n.exports=t()})),r=e((e=>{var t=Symbol.for(`react.transitional.element`),n=Symbol.for(`react.fragment`);function r(e,n,r){var i=null;if(r!==void 0&&(i=``+r),n.key!==void 0&&(i=``+n.key),`key`in n)for(var a in r={},n)a!==`key`&&(r[a]=n[a]);else r=n;return n=r.ref,{$$typeof:t,type:e,key:i,ref:n===void 0?null:n,props:r}}e.Fragment=n,e.jsx=r,e.jsxs=r})),i=e(((e,t)=>{t.exports=r()})),a=e((e=>{var t=n();function r(e){var t=`https://react.dev/errors/`+e;if(1<arguments.length){t+=`?args[]=`+encodeURIComponent(arguments[1]);for(var n=2;n<arguments.length;n++)t+=`&args[]=`+encodeURIComponent(arguments[n])}return`Minified React error #`+e+`; visit `+t+` for the full message or use the non-minified dev environment for full errors and additional helpful warnings.`}function i(){}var a={d:{f:i,r:function(){throw Error(r(522))},D:i,C:i,L:i,m:i,X:i,S:i,M:i},p:0,findDOMNode:null},o=Symbol.for(`react.portal`);function s(e,t,n){var r=3<arguments.length&&arguments[3]!==void 0?arguments[3]:null;return{$$typeof:o,key:r==null?null:``+r,children:e,containerInfo:t,implementation:n}}var c=t.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;function l(e,t){if(e===`font`)return``;if(typeof t==`string`)return t===`use-credentials`?t:``}e.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE=a,e.createPortal=function(e,t){var n=2<arguments.length&&arguments[2]!==void 0?arguments[2]:null;if(!t||t.nodeType!==1&&t.nodeType!==9&&t.nodeType!==11)throw Error(r(299));return s(e,t,null,n)},e.flushSync=function(e){var t=c.T,n=a.p;try{if(c.T=null,a.p=2,e)return e()}finally{c.T=t,a.p=n,a.d.f()}},e.preconnect=function(e,t){typeof e==`string`&&(t?(t=t.crossOrigin,t=typeof t==`string`?t===`use-credentials`?t:``:void 0):t=null,a.d.C(e,t))},e.prefetchDNS=function(e){typeof e==`string`&&a.d.D(e)},e.preinit=function(e,t){if(typeof e==`string`&&t&&typeof t.as==`string`){var n=t.as,r=l(n,t.crossOrigin),i=typeof t.integrity==`string`?t.integrity:void 0,o=typeof t.fetchPriority==`string`?t.fetchPriority:void 0;n===`style`?a.d.S(e,typeof t.precedence==`string`?t.precedence:void 0,{crossOrigin:r,integrity:i,fetchPriority:o}):n===`script`&&a.d.X(e,{crossOrigin:r,integrity:i,fetchPriority:o,nonce:typeof t.nonce==`string`?t.nonce:void 0})}},e.preinitModule=function(e,t){if(typeof e==`string`)if(typeof t==`object`&&t){if(t.as==null||t.as===`script`){var n=l(t.as,t.crossOrigin);a.d.M(e,{crossOrigin:n,integrity:typeof t.integrity==`string`?t.integrity:void 0,nonce:typeof t.nonce==`string`?t.nonce:void 0})}}else t??a.d.M(e)},e.preload=function(e,t){if(typeof e==`string`&&typeof t==`object`&&t&&typeof t.as==`string`){var n=t.as,r=l(n,t.crossOrigin);a.d.L(e,n,{crossOrigin:r,integrity:typeof t.integrity==`string`?t.integrity:void 0,nonce:typeof t.nonce==`string`?t.nonce:void 0,type:typeof t.type==`string`?t.type:void 0,fetchPriority:typeof t.fetchPriority==`string`?t.fetchPriority:void 0,referrerPolicy:typeof t.referrerPolicy==`string`?t.referrerPolicy:void 0,imageSrcSet:typeof t.imageSrcSet==`string`?t.imageSrcSet:void 0,imageSizes:typeof t.imageSizes==`string`?t.imageSizes:void 0,media:typeof t.media==`string`?t.media:void 0})}},e.preloadModule=function(e,t){if(typeof e==`string`)if(t){var n=l(t.as,t.crossOrigin);a.d.m(e,{as:typeof t.as==`string`&&t.as!==`script`?t.as:void 0,crossOrigin:n,integrity:typeof t.integrity==`string`?t.integrity:void 0})}else a.d.m(e)},e.requestFormReset=function(e){a.d.r(e)},e.unstable_batchedUpdates=function(e,t){return e(t)},e.useFormState=function(e,t,n){return c.H.useFormState(e,t,n)},e.useFormStatus=function(){return c.H.useHostTransitionStatus()},e.version=`19.2.6`})),o=e(((e,t)=>{function n(){if(!(typeof __REACT_DEVTOOLS_GLOBAL_HOOK__>`u`||typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE!=`function`))try{__REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE(n)}catch(e){console.error(e)}}n(),t.exports=a()})),s=e((e=>{function t(e,t){var n=e.length;e.push(t);a:for(;0<n;){var r=n-1>>>1,a=e[r];if(0<i(a,t))e[r]=t,e[n]=a,n=r;else break a}}function n(e){return e.length===0?null:e[0]}function r(e){if(e.length===0)return null;var t=e[0],n=e.pop();if(n!==t){e[0]=n;a:for(var r=0,a=e.length,o=a>>>1;r<o;){var s=2*(r+1)-1,c=e[s],l=s+1,u=e[l];if(0>i(c,n))l<a&&0>i(u,c)?(e[r]=u,e[l]=n,r=l):(e[r]=c,e[s]=n,r=s);else if(l<a&&0>i(u,n))e[r]=u,e[l]=n,r=l;else break a}}return t}function i(e,t){var n=e.sortIndex-t.sortIndex;return n===0?e.id-t.id:n}if(e.unstable_now=void 0,typeof performance==`object`&&typeof performance.now==`function`){var a=performance;e.unstable_now=function(){return a.now()}}else{var o=Date,s=o.now();e.unstable_now=function(){return o.now()-s}}var c=[],l=[],u=1,d=null,f=3,p=!1,m=!1,h=!1,g=!1,_=typeof setTimeout==`function`?setTimeout:null,v=typeof clearTimeout==`function`?clearTimeout:null,y=typeof setImmediate<`u`?setImmediate:null;function b(e){for(var i=n(l);i!==null;){if(i.callback===null)r(l);else if(i.startTime<=e)r(l),i.sortIndex=i.expirationTime,t(c,i);else break;i=n(l)}}function x(e){if(h=!1,b(e),!m)if(n(c)!==null)m=!0,ee||(ee=!0,C());else{var t=n(l);t!==null&&se(x,t.startTime-e)}}var ee=!1,te=-1,S=5,ne=-1;function re(){return g?!0:!(e.unstable_now()-ne<S)}function ie(){if(g=!1,ee){var t=e.unstable_now();ne=t;var i=!0;try{a:{m=!1,h&&(h=!1,v(te),te=-1),p=!0;var a=f;try{b:{for(b(t),d=n(c);d!==null&&!(d.expirationTime>t&&re());){var o=d.callback;if(typeof o==`function`){d.callback=null,f=d.priorityLevel;var s=o(d.expirationTime<=t);if(t=e.unstable_now(),typeof s==`function`){d.callback=s,b(t),i=!0;break b}d===n(c)&&r(c),b(t)}else r(c);d=n(c)}if(d!==null)i=!0;else{var u=n(l);u!==null&&se(x,u.startTime-t),i=!1}}break a}finally{d=null,f=a,p=!1}i=void 0}}finally{i?C():ee=!1}}}var C;if(typeof y==`function`)C=function(){y(ie)};else if(typeof MessageChannel<`u`){var ae=new MessageChannel,oe=ae.port2;ae.port1.onmessage=ie,C=function(){oe.postMessage(null)}}else C=function(){_(ie,0)};function se(t,n){te=_(function(){t(e.unstable_now())},n)}e.unstable_IdlePriority=5,e.unstable_ImmediatePriority=1,e.unstable_LowPriority=4,e.unstable_NormalPriority=3,e.unstable_Profiling=null,e.unstable_UserBlockingPriority=2,e.unstable_cancelCallback=function(e){e.callback=null},e.unstable_forceFrameRate=function(e){0>e||125<e?console.error(`forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported`):S=0<e?Math.floor(1e3/e):5},e.unstable_getCurrentPriorityLevel=function(){return f},e.unstable_next=function(e){switch(f){case 1:case 2:case 3:var t=3;break;default:t=f}var n=f;f=t;try{return e()}finally{f=n}},e.unstable_requestPaint=function(){g=!0},e.unstable_runWithPriority=function(e,t){switch(e){case 1:case 2:case 3:case 4:case 5:break;default:e=3}var n=f;f=e;try{return t()}finally{f=n}},e.unstable_scheduleCallback=function(r,i,a){var o=e.unstable_now();switch(typeof a==`object`&&a?(a=a.delay,a=typeof a==`number`&&0<a?o+a:o):a=o,r){case 1:var s=-1;break;case 2:s=250;break;case 5:s=1073741823;break;case 4:s=1e4;break;default:s=5e3}return s=a+s,r={id:u++,callback:i,priorityLevel:r,startTime:a,expirationTime:s,sortIndex:-1},a>o?(r.sortIndex=a,t(l,r),n(c)===null&&r===n(l)&&(h?(v(te),te=-1):h=!0,se(x,a-o))):(r.sortIndex=s,t(c,r),m||p||(m=!0,ee||(ee=!0,C()))),r},e.unstable_shouldYield=re,e.unstable_wrapCallback=function(e){var t=f;return function(){var n=f;f=t;try{return e.apply(this,arguments)}finally{f=n}}}})),c=e(((e,t)=>{t.exports=s()})),l=e((e=>{var t=c(),r=n(),i=o();function a(e){var t=`https://react.dev/errors/`+e;if(1<arguments.length){t+=`?args[]=`+encodeURIComponent(arguments[1]);for(var n=2;n<arguments.length;n++)t+=`&args[]=`+encodeURIComponent(arguments[n])}return`Minified React error #`+e+`; visit `+t+` for the full message or use the non-minified dev environment for full errors and additional helpful warnings.`}function s(e){return!(!e||e.nodeType!==1&&e.nodeType!==9&&e.nodeType!==11)}function l(e){var t=e,n=e;if(e.alternate)for(;t.return;)t=t.return;else{e=t;do t=e,t.flags&4098&&(n=t.return),e=t.return;while(e)}return t.tag===3?n:null}function u(e){if(e.tag===13){var t=e.memoizedState;if(t===null&&(e=e.alternate,e!==null&&(t=e.memoizedState)),t!==null)return t.dehydrated}return null}function d(e){if(e.tag===31){var t=e.memoizedState;if(t===null&&(e=e.alternate,e!==null&&(t=e.memoizedState)),t!==null)return t.dehydrated}return null}function f(e){if(l(e)!==e)throw Error(a(188))}function p(e){var t=e.alternate;if(!t){if(t=l(e),t===null)throw Error(a(188));return t===e?e:null}for(var n=e,r=t;;){var i=n.return;if(i===null)break;var o=i.alternate;if(o===null){if(r=i.return,r!==null){n=r;continue}break}if(i.child===o.child){for(o=i.child;o;){if(o===n)return f(i),e;if(o===r)return f(i),t;o=o.sibling}throw Error(a(188))}if(n.return!==r.return)n=i,r=o;else{for(var s=!1,c=i.child;c;){if(c===n){s=!0,n=i,r=o;break}if(c===r){s=!0,r=i,n=o;break}c=c.sibling}if(!s){for(c=o.child;c;){if(c===n){s=!0,n=o,r=i;break}if(c===r){s=!0,r=o,n=i;break}c=c.sibling}if(!s)throw Error(a(189))}}if(n.alternate!==r)throw Error(a(190))}if(n.tag!==3)throw Error(a(188));return n.stateNode.current===n?e:t}function m(e){var t=e.tag;if(t===5||t===26||t===27||t===6)return e;for(e=e.child;e!==null;){if(t=m(e),t!==null)return t;e=e.sibling}return null}var h=Object.assign,g=Symbol.for(`react.element`),_=Symbol.for(`react.transitional.element`),v=Symbol.for(`react.portal`),y=Symbol.for(`react.fragment`),b=Symbol.for(`react.strict_mode`),x=Symbol.for(`react.profiler`),ee=Symbol.for(`react.consumer`),te=Symbol.for(`react.context`),S=Symbol.for(`react.forward_ref`),ne=Symbol.for(`react.suspense`),re=Symbol.for(`react.suspense_list`),ie=Symbol.for(`react.memo`),C=Symbol.for(`react.lazy`),ae=Symbol.for(`react.activity`),oe=Symbol.for(`react.memo_cache_sentinel`),se=Symbol.iterator;function ce(e){return typeof e!=`object`||!e?null:(e=se&&e[se]||e[`@@iterator`],typeof e==`function`?e:null)}var le=Symbol.for(`react.client.reference`);function ue(e){if(e==null)return null;if(typeof e==`function`)return e.$$typeof===le?null:e.displayName||e.name||null;if(typeof e==`string`)return e;switch(e){case y:return`Fragment`;case x:return`Profiler`;case b:return`StrictMode`;case ne:return`Suspense`;case re:return`SuspenseList`;case ae:return`Activity`}if(typeof e==`object`)switch(e.$$typeof){case v:return`Portal`;case te:return e.displayName||`Context`;case ee:return(e._context.displayName||`Context`)+`.Consumer`;case S:var t=e.render;return e=e.displayName,e||=(e=t.displayName||t.name||``,e===``?`ForwardRef`:`ForwardRef(`+e+`)`),e;case ie:return t=e.displayName||null,t===null?ue(e.type)||`Memo`:t;case C:t=e._payload,e=e._init;try{return ue(e(t))}catch{}}return null}var de=Array.isArray,w=r.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE,T=i.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE,fe={pending:!1,data:null,method:null,action:null},pe=[],me=-1;function he(e){return{current:e}}function E(e){0>me||(e.current=pe[me],pe[me]=null,me--)}function D(e,t){me++,pe[me]=e.current,e.current=t}var ge=he(null),_e=he(null),ve=he(null),ye=he(null);function be(e,t){switch(D(ve,t),D(_e,e),D(ge,null),t.nodeType){case 9:case 11:e=(e=t.documentElement)&&(e=e.namespaceURI)?Vd(e):0;break;default:if(e=t.tagName,t=t.namespaceURI)t=Vd(t),e=Hd(t,e);else switch(e){case`svg`:e=1;break;case`math`:e=2;break;default:e=0}}E(ge),D(ge,e)}function xe(){E(ge),E(_e),E(ve)}function Se(e){e.memoizedState!==null&&D(ye,e);var t=ge.current,n=Hd(t,e.type);t!==n&&(D(_e,e),D(ge,n))}function Ce(e){_e.current===e&&(E(ge),E(_e)),ye.current===e&&(E(ye),Qf._currentValue=fe)}var we,Te;function Ee(e){if(we===void 0)try{throw Error()}catch(e){var t=e.stack.trim().match(/\n( *(at )?)/);we=t&&t[1]||``,Te=-1<e.stack.indexOf(`
     at`)?` (<anonymous>)`:-1<e.stack.indexOf(`@`)?`@unknown:0:0`:``}return`
@@ -247,8 +288,8 @@ const muscleEmphases={
 };
 const v4Norm=v=>String(v??'').trim().replace(/\s+/g,' ').toLowerCase();
 const emphasisOf=e=>String(e?.emphasis||'').trim();
-const sameV4Exercise=(a,b,includeSide=true)=>['equipment','group','name','emphasis'].every(k=>v4Norm(a?.[k])===v4Norm(b?.[k]))&&(!includeSide||a?.side===b?.side);
-const exerciseIdentity=e=>JSON.stringify([e.equipment,e.group,e.name,e.emphasis||'',e.side].map(v4Norm));
+const sameV4Exercise=(a,b,includeSide=true)=>['equipment','group','name','emphasis'].every(k=>v4Norm(a?.[k])===v4Norm(b?.[k]))&&setupIdentity(a?.setup)===setupIdentity(b?.setup)&&(!includeSide||a?.side===b?.side);
+const exerciseIdentity=e=>JSON.stringify([e.equipment,e.group,e.name,e.emphasis||'',e.side].map(v4Norm).concat(setupIdentity(e.setup)));
 const validWorking=s=>s&&s.type==='Working'&&String(s.kg).trim()!==''&&String(s.reps).trim()!==''&&Number.isFinite(Number(s.kg))&&Number(s.kg)>=0&&Number.isInteger(Number(s.reps))&&Number(s.reps)>0;
 function coverageOf(workouts){
  const groups=new Map(),regions=new Map();
@@ -333,7 +374,7 @@ function cleanFavourites(input){
  for(const f of input){
   if(out.length>=100)break;
   if(!f||typeof f.name!=='string'||typeof f.group!=='string'||typeof f.equipment!=='string'||!f.name.trim()||!f.group.trim()||!f.equipment.trim()||!['Right','Left','Both'].includes(f.side))continue;
-  const item={name:f.name.trim().slice(0,100),group:f.group.trim().slice(0,80),equipment:f.equipment.trim().slice(0,100),side:f.side,emphasis:typeof f.emphasis==='string'?f.emphasis.trim().slice(0,80):'',libraryId:typeof f.libraryId==='string'&&v4Library.some(x=>x.id===f.libraryId)?f.libraryId:''};
+  const item={name:f.name.trim().slice(0,100),group:f.group.trim().slice(0,80),equipment:f.equipment.trim().slice(0,100),side:f.side,emphasis:typeof f.emphasis==='string'?f.emphasis.trim().slice(0,80):'',...setupOf(f.setup),libraryId:typeof f.libraryId==='string'&&v4Library.some(x=>x.id===f.libraryId)?f.libraryId:''};
   const key=exerciseIdentity(item);if(seen.has(key))continue;seen.add(key);out.push(item);
  }
  return out;
@@ -372,8 +413,157 @@ function writeResources(items,storage=globalThis.localStorage){const clean=clean
 function mergeResources(items,storage=globalThis.localStorage){return writeResources([...readResources(storage),...cleanResources(items)],storage)}
 const youtubeExerciseSearch=query=>'https://www.youtube.com/results?search_query='+encodeURIComponent(String(query||'').trim()+' exercise form');
 
-return {muscleEmphases,emphasisOf,exerciseIdentity,readFavourites,writeFavourites,mergeFavourites,BACKUP_KEY,v4Library,fullBodyIds,sameV4Exercise,coverageOf,bestWorking,selectLibrary,DAP_GUIDE,v4Norm,builtInResources,cleanResourceUrl,cleanResources,readResources,writeResources,mergeResources,youtubeExerciseSearch};})();
-const Storage=(()=>{// All personal workout records remain in this browser's local storage.
+// V5 optional exercise setup is captured in the saved record, not a mutable
+// profile reference. Unknown fields stay unknown; no cable-ratio conversion.
+const setupFields=['machine','attachment','height','pulleys','ratio','weightBasis'];
+function cleanSetup(value){
+ if(!value||typeof value!=='object'||Array.isArray(value))return {};
+ const out={};
+ for(const k of setupFields){
+  const v=typeof value[k]==='string'?value[k].trim().slice(0,100):'';
+  if(!v)continue;
+  if(k==='pulleys'&&!['1','2'].includes(v))continue;
+  if(k==='weightBasis'&&!['Displayed load','Per pulley','Per dumbbell','Total load','Added load'].includes(v))continue;
+  out[k]=v;
+ }
+ return out;
+}
+const setupIdentity=value=>JSON.stringify(setupFields.map(k=>v4Norm(cleanSetup(value)[k])));
+const setupSummary=value=>{
+ const s=cleanSetup(value);return [s.machine,s.attachment,s.height?'Height: '+s.height:'',s.pulleys?s.pulleys+' pulley'+(s.pulleys==='2'?'s':''):'',s.ratio?'Ratio '+s.ratio:'',s.weightBasis].filter(Boolean).join(' · ');
+};
+const hasSetup=value=>Object.keys(cleanSetup(value)).length>0;
+const setupOf=value=>hasSetup(value)?{setup:cleanSetup(value)}:{};
+const PERSONAL_KEY='gerald-gym-log:v1:personal-library';
+const ROUTINES_KEY='gerald-gym-log:v1:routines';
+const PREFERENCES_KEY='gerald-gym-log:v1:preferences';
+const newId=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+const str=(value,max)=>typeof value==='string'?value.trim().slice(0,max):'';
+function cleanProfile(f){
+ if(!f||typeof f!=='object')return null;
+ const name=str(f.name,100),group=str(f.group,80),equipment=str(f.equipment,100),side=f.side;
+ if(!name||!group||!equipment||!['Right','Left','Both'].includes(side))return null;
+ return {id:str(f.id,100)||newId(),name,group,equipment,side,emphasis:str(f.emphasis,80),...setupOf(f.setup),guide:cleanResourceUrl(f.guide),notes:str(f.notes,1000)};
+}
+function cleanProfiles(items){
+ if(!Array.isArray(items))return [];
+ const out=[],keys=new Set(),ids=new Set();
+ for(const item of items){
+  const p=cleanProfile(item);if(!p||out.length>=200)continue;
+  const key=exerciseIdentity(p);if(keys.has(key)||ids.has(p.id))continue;
+  keys.add(key);ids.add(p.id);out.push(p)
+ }
+ return out;
+}
+function cleanRoutines(items){
+ if(!Array.isArray(items))return [];
+ const out=[],ids=new Set(),keys=new Set();
+ for(const item of items){
+  if(!item||out.length>=100||!Array.isArray(item.exercises))continue;
+  const name=str(item.name,100),id=str(item.id,100)||newId();
+  if(!name||ids.has(id)||keys.has(v4Norm(name)))continue;
+  const exercises=item.exercises.slice(0,100).flatMap(e=>{
+   const p=cleanProfile(e); if(!p)return [];
+   const plan=Array.isArray(e.plan)?e.plan.filter(t=>['Working','Warm-up'].includes(t)).slice(0,100):[];
+   const {name,group,equipment,side,emphasis,setup}=p;
+   return [{name,group,equipment,side,emphasis,...setupOf(setup),plan:plan.length?plan:['Working']}];
+  });
+  if(!exercises.length)continue;
+  ids.add(id);keys.add(v4Norm(name));out.push({id,name,exercises});
+ }
+ return out;
+}
+function routineFromWorkout(w,name=w?.title||'My routine'){
+ return cleanRoutines([{id:newId(),name,exercises:(w?.exercises||[]).map(e=>({...e,equipment:e.equipment||"Equipment not specified",plan:(e.sets||[]).map(s=>s.type)}))}])[0]||null;
+}
+function routineExercises(r){
+ return (cleanRoutines([r])[0]?.exercises||[]).map(({plan,...e})=>({...e,id:newId(),sets:plan.map(type=>({kg:'',reps:'',type}))}));
+}
+function cleanPreferences(p={}){
+ return {weeklyGoal:Number.isInteger(p?.weeklyGoal)&&p.weeklyGoal>=1&&p.weeklyGoal<=7?p.weeklyGoal:3,restSeconds:[60,90,120,150,180,240,300].includes(p?.restSeconds)?p.restSeconds:120,keepValues:p?.keepValues===true};
+}
+const readList=(key,clean,storage)=>{try{return clean(JSON.parse(storage.getItem(key)||'null'))}catch{return clean(null)}};
+const writeList=(key,clean,items,storage)=>{const next=clean(items);storage.setItem(key,JSON.stringify(next));return next};
+const readProfiles=(s=globalThis.localStorage)=>readList(PERSONAL_KEY,cleanProfiles,s);
+const writeProfiles=(items,s=globalThis.localStorage)=>writeList(PERSONAL_KEY,cleanProfiles,items,s);
+const mergeProfiles=(items,s=globalThis.localStorage)=>writeProfiles([...readProfiles(s),...cleanProfiles(items)],s);
+const readRoutines=(s=globalThis.localStorage)=>readList(ROUTINES_KEY,cleanRoutines,s);
+const writeRoutines=(items,s=globalThis.localStorage)=>writeList(ROUTINES_KEY,cleanRoutines,items,s);
+const mergeRoutines=(items,s=globalThis.localStorage)=>writeRoutines([...readRoutines(s),...cleanRoutines(items)],s);
+const readPreferences=(s=globalThis.localStorage)=>readList(PREFERENCES_KEY,cleanPreferences,s);
+const writePreferences=(p,s=globalThis.localStorage)=>writeList(PREFERENCES_KEY,cleanPreferences,p,s);
+function setupChoices(workouts,profiles,equipment,gym){
+ const seen=new Set(),out=[];
+ for(const e of [...workouts.filter(w=>v4Norm(w.location)===v4Norm(gym)).flatMap(w=>w.exercises||[]),...profiles]){
+  if(v4Norm(e.equipment)!==v4Norm(equipment)||!hasSetup(e.setup))continue;
+  const key=setupIdentity(e.setup);if(seen.has(key))continue;seen.add(key);out.push(cleanSetup(e.setup));if(out.length===40)break;
+ }
+ return out;
+}
+function workingStats(sets){
+ const valid=(sets||[]).filter(validWorking);
+ return {sets:valid.length,reps:valid.reduce((n,s)=>n+Number(s.reps),0),volume:valid.reduce((n,s)=>n+Number(s.kg)*Number(s.reps),0),max:valid.length?Math.max(...valid.map(s=>Number(s.kg))):null,items:valid};
+}
+function compareSessions(workouts,draft,entry){
+ if(!draft||!entry?.name||!entry?.group||!entry?.equipment)return null;
+ const get=w=>(w.exercises||[]).filter(e=>sameV4Exercise(e,entry)).flatMap(e=>e.sets||[]);
+ const previous=[...workouts].filter(w=>w.id!==draft.id&&w.date<=draft.date&&v4Norm(w.location)===v4Norm(draft.location)).sort((a,b)=>b.date.localeCompare(a.date)).map(w=>({date:w.date,...workingStats(get(w))})).find(w=>w.sets>0)||null;
+ const current=workingStats(get(draft));
+ return {previous,current};
+}
+function sideTrends(workouts,exercise,metric='max',weight=null){
+ if(!exercise)return [];
+ const map=new Map();
+ for(const w of workouts)for(const e of w.exercises||[]){
+  if(!sameV4Exercise(e,exercise,false))continue;
+  const sets=(e.sets||[]).filter(validWorking).filter(s=>metric!=='atWeight'||(weight!==null&&Number(s.kg)===Number(weight)));
+  if(!sets.length)continue;
+  const p=map.get(w.date)||{date:w.date,Right:[],Left:[],Both:[]};
+  if(p[e.side])p[e.side].push(...sets);map.set(w.date,p);
+ }
+ return [...map.values()].sort((a,b)=>a.date.localeCompare(b.date)).map(p=>({date:p.date,...Object.fromEntries(['Right','Left','Both'].map(side=>{
+  const sets=p[side],stats=workingStats(sets);
+  return [side,!sets.length?null:metric==='atWeight'?Math.max(...sets.map(s=>Number(s.reps))):stats[metric]];
+ }))}));
+}
+function matchWeights(workouts,exercise){
+ if(!exercise)return [];
+ return [...new Set(workouts.flatMap(w=>(w.exercises||[]).filter(e=>sameV4Exercise(e,exercise,false)).flatMap(e=>(e.sets||[]).filter(validWorking).map(s=>Number(s.kg)))))].sort((a,b)=>b-a);
+}
+// Empty plan placeholders are not completed sets. Partially filled rows must
+// be fixed; fully empty ones can only be skipped after explicit confirmation.
+function inspectDraft(workout){
+ let empty=0,partial=0,invalid=0;
+ const exercises=(workout?.exercises||[]).flatMap(e=>{
+  const sets=(e.sets||[]).filter(s=>{
+   const a=s.kg===''||s.kg==null,b=s.reps===''||s.reps==null;
+   if(a&&b){empty++;return false}if(a||b){partial++;return false}
+   if(!Number.isFinite(Number(s.kg))||Number(s.kg)<0||Number(s.kg)>10000||!Number.isInteger(Number(s.reps))||Number(s.reps)<1||Number(s.reps)>10000){invalid++;return false}
+   return true;
+  });
+  return sets.length?[{...e,sets}]:[];
+ });
+ return {empty,partial,invalid,exercises};
+}
+function calendarMonth(year,month,workouts){
+ const start=new Date(year,month,1),days=new Date(year,month+1,0).getDate(),offset=(start.getDay()+6)%7;
+ const counts=new Map();for(const w of workouts)counts.set(w.date,(counts.get(w.date)||0)+1);
+ return {offset,days,dates:Array.from({length:days},(_,i)=>{const date=year+'-'+String(month+1).padStart(2,'0')+'-'+String(i+1).padStart(2,'0');return {date,day:i+1,count:counts.get(date)||0}})};
+}
+
+function fillPlannedSets(existing,incoming){
+ const remaining=[...incoming];
+ const result=(existing||[]).map(s=>{
+  if(s.kg!==''||s.reps!=='')return s;
+  const i=remaining.findIndex(n=>n.type===s.type);
+  return i<0?s:remaining.splice(i,1)[0];
+ });
+ return [...result,...remaining];
+}
+
+return {muscleEmphases,emphasisOf,exerciseIdentity,readFavourites,writeFavourites,mergeFavourites,BACKUP_KEY,v4Library,fullBodyIds,sameV4Exercise,coverageOf,bestWorking,selectLibrary,DAP_GUIDE,v4Norm,builtInResources,cleanResourceUrl,cleanResources,readResources,writeResources,mergeResources,youtubeExerciseSearch,setupFields,cleanSetup,setupIdentity,setupSummary,hasSetup,setupOf,newId,cleanProfile,cleanProfiles,cleanRoutines,routineFromWorkout,routineExercises,readProfiles,writeProfiles,mergeProfiles,readRoutines,writeRoutines,mergeRoutines,cleanPreferences,readPreferences,writePreferences,setupChoices,workingStats,compareSessions,sideTrends,matchWeights,inspectDraft,calendarMonth,fillPlannedSets};})();
+const Storage=(()=>{const {cleanSetup,setupOf,setupIdentity}=V4;
+// All personal workout records remain in this browser's local storage.
 // No API, network request, account, Firebase or other service is required.
 const STORAGE_KEY = 'gerald-gym-log:v1:workouts';
 const DRAFT_KEY = 'gerald-gym-log:v1:draft';
@@ -404,7 +594,7 @@ function validateWorkout(w) {
         fail('Invalid set: weight must be 0–10,000 kg and reps must be a positive whole number.');
       return {kg:s.kg,reps:s.reps,type:s.type,...(s.rpe!=null&&s.rpe!==""?{rpe:s.rpe}:{})};
     });
-    return {id:e.id,name:e.name,group:e.group,equipment:e.equipment||'',side:e.side,...(e.emphasis?.trim()?{emphasis:e.emphasis.trim()}:{}),sets};
+    return {id:e.id,name:e.name,group:e.group,equipment:e.equipment||'',side:e.side,...(e.emphasis?.trim()?{emphasis:e.emphasis.trim()}:{}),...setupOf(e.setup),sets};
   });
   return {id:w.id,date:w.date,title:w.title,duration:w.duration,notes:w.notes,...(w.location?.trim()?{location:w.location.trim()}:{}),exercises};
 }
@@ -448,8 +638,8 @@ async function localRequest(path,options={}) {
     fail('Unsupported local operation.');
   } catch(e) {return {ok:false,json:async()=>({error:e.message||'Storage error.'})};}
 }
-function backupJSON(records,favourites,resources) {
-  return JSON.stringify({format:FORMAT,version:1,exportedAt:new Date().toISOString(),workouts:validateWorkouts(records),...(Array.isArray(favourites)?{favourites}:{} ),...(Array.isArray(resources)?{resources}:{})},null,2);
+function backupJSON(records,favourites,resources,extras={}) {
+  return JSON.stringify({format:FORMAT,version:1,exportedAt:new Date().toISOString(),workouts:validateWorkouts(records),...(Array.isArray(favourites)?{favourites}:{} ),...(Array.isArray(resources)?{resources}:{}),...(Array.isArray(extras.profiles)?{profiles:extras.profiles}:{}),...(Array.isArray(extras.routines)?{routines:extras.routines}:{}),...(extras.preferences?{preferences:extras.preferences}:{})},null,2);
 }
 function parseBackup(text) {
   let data;
@@ -480,42 +670,51 @@ function parseCSV(text) {
 function parseGymCSV(text) {
   const rows=parseCSV(text);
   const expected=['Date','Workout','Duration (min)','Equipment','Muscle group','Exercise','Side','Set','Type','Weight (kg)','Reps','Notes'];
-  const extended=[14,15].includes(rows[0]?.length)&&rows[0][12]==='Gym location'&&rows[0][13]==='RPE';
-  const withEmphasis=extended&&rows[0].length===15&&rows[0][14]==='Muscle emphasis';
+  const extended=[14,15,21,23].includes(rows[0]?.length)&&rows[0][12]==='Gym location'&&rows[0][13]==='RPE';
+  const withEmphasis=extended&&rows[0].length>=15&&rows[0][14]==='Muscle emphasis';
+  const setupHeaders=['Machine / model','Attachment','Pulley height','Pulleys used','Pulley ratio','Weight basis'];
+  const withSetup=withEmphasis&&[21,23].includes(rows[0].length)&&setupHeaders.every((v,i)=>v===rows[0][15+i]);
+  const withIds=withSetup&&rows[0].length===23&&rows[0][21]==='Workout ID'&&rows[0][22]==='Exercise ID';
+  if(rows[0]?.length===23&&!withIds)fail('Invalid workout or exercise ID columns.');
+  if([21,23].includes(rows[0]?.length)&&!withSetup)fail('Invalid equipment setup columns.');
   if(rows[0]?.length===15&&!withEmphasis)fail('Invalid muscle emphasis column.');
   if(!rows.length || expected.some((v,i)=>rows[0][i]!==v) || (!extended&&rows[0].length!==expected.length))
     fail('Use a CSV exported by Gym Log (original or extended columns).');
   const workouts=[];let workout,exercise,sessionKey,exerciseKey;
   for(const row of rows.slice(1)){
-    if(row.length!==(withEmphasis?15:extended?14:12))fail('Invalid CSV row: unexpected column count.');
-    const [date,title,duration,equipment,group,name,side,setNumber,type,kg,reps,notes,location="",rpe="",emphasis=""]=row;
-    const wk=JSON.stringify([date,title,duration,notes,location]),ek=JSON.stringify([equipment,group,name,side,emphasis]);
+    if(row.length!==(withIds?23:withSetup?21:withEmphasis?15:extended?14:12))fail('Invalid CSV row: unexpected column count.');
+    const [date,title,duration,equipment,group,name,side,setNumber,type,kg,reps,notes,location="",rpe="",emphasis="",machine="",attachment="",height="",pulleys="",ratio="",weightBasis="",workoutId="",exerciseId=""]=row;
+    if(withIds&&(!isText(workoutId,100,1)||!isText(exerciseId,100,1)))fail("CSV has missing or invalid record IDs.");
+    const setup=cleanSetup({machine,attachment,height,pulleys,ratio,weightBasis});
+    const wk=JSON.stringify([date,title,duration,notes,location]),ek=JSON.stringify([equipment,group,name,side,emphasis,setupIdentity(setup)]);
     const n=Number(setNumber);
     if(!setNumber.trim()||!kg.trim()||!reps.trim()||!Number.isInteger(n)||n<1)fail('CSV contains an invalid set.');
-    if(!workout||sessionKey!==wk||(n===1&&workout.exercises.some(e=>JSON.stringify([e.equipment,e.group,e.name,e.side,e.emphasis||""])===ek))){
-      workout={id:id(),date,title,duration:duration===''?0:Number(duration),notes,...(location?{location}:{}),exercises:[]};
+    if(withIds&&workout?.id===workoutId&&sessionKey!==wk)fail("CSV session details conflict for the same workout ID.");
+    if(!workout||(withIds?workout.id!==workoutId:sessionKey!==wk||(n===1&&workout.exercises.some(e=>JSON.stringify([e.equipment,e.group,e.name,e.side,e.emphasis||"",setupIdentity(e.setup)])===ek)))){
+      workout={id:withIds?workoutId:id(),date,title,duration:duration===''?0:Number(duration),notes,...(location?{location}:{}),exercises:[]};
       workouts.push(workout);sessionKey=wk;exercise=null;exerciseKey=null;
     }
-    if(!exercise||exerciseKey!==ek||n===1){
+    if(withIds&&exercise?.id===exerciseId&&exerciseKey!==ek)fail("CSV exercise details conflict for the same exercise ID.");
+    if(!exercise||(withIds?exercise.id!==exerciseId:exerciseKey!==ek||n===1)){
       if(n!==1)fail('CSV set numbering must start at 1 for each exercise.');
-      exercise={id:id(),equipment,group,name,side,...(emphasis?{emphasis}:{}),sets:[]};workout.exercises.push(exercise);exerciseKey=ek;
+      exercise={id:withIds?exerciseId:id(),equipment,group,name,side,...(emphasis?{emphasis}:{}),...setupOf(setup),sets:[]};workout.exercises.push(exercise);exerciseKey=ek;
     }
     if(n!==exercise.sets.length+1)fail('CSV contains a missing or duplicate set number.');
     exercise.sets.push({type,kg:Number(kg),reps:Number(reps),...(rpe.trim()?{rpe:Number(rpe)}:{})});
   }
-  return validateWorkouts(workouts);
+  const result=validateWorkouts(workouts);Object.defineProperty(result,"hasStableIds",{value:withIds});return result;
 }
 function signature(w){
-  return JSON.stringify([w.date,w.title,w.duration,w.notes,w.location||"",w.exercises.map(e=>[e.equipment||'',e.group,e.name,e.side,e.emphasis||'',e.sets.map(s=>[s.kg,s.reps,s.type,s.rpe??null])])]);
+  return JSON.stringify([w.date,w.title,w.duration,w.notes,w.location||"",w.exercises.map(e=>[e.equipment||'',e.group,e.name,e.side,e.emphasis||'',setupIdentity(e.setup),e.sets.map(s=>[s.kg,s.reps,s.type,s.rpe??null])])]);
 }
 // Merge without replacing existing workouts: duplicate IDs or identical content
 // are skipped, so an accidental repeated import doesn't duplicate records.
-function mergeWorkouts(incoming,storage=globalThis.localStorage) {
+function mergeWorkouts(incoming,storage=globalThis.localStorage,options={}) {
   const prior=readWorkouts(storage);const next=[...prior];let added=0,skipped=0;
   const ids=new Set(prior.map(w=>w.id));const sigs=new Set(prior.map(signature));
   for(const w of validateWorkouts(incoming)){
     const sig=signature(w);
-    if(ids.has(w.id)||sigs.has(sig)){skipped++;continue;}
+    if(ids.has(w.id)||(options.dedupeContent!==false&&sigs.has(sig))){skipped++;continue;}
     ids.add(w.id);sigs.add(sig);next.push(w);added++;
   }
   if(added)writeWorkouts(next,storage);
@@ -523,7 +722,8 @@ function mergeWorkouts(incoming,storage=globalThis.localStorage) {
 }
 
 return {localRequest,backupJSON,parseBackup,parseGymCSV,mergeWorkouts,readWorkouts};})();
-const Training=(()=>{// Local-only training controls. Uses the same bundled React runtime as Gym Log.
+const Training=(()=>{const {sameV4Exercise}=V4;// Local-only training controls. Uses the same bundled React runtime as Gym Log.
+
 
 const {createElement:h,useState,useEffect}=react();
 const presets=['EnergyOne SAFRA Choa Chu Kang','EnergyOne SAFRA Punggol','EnergyOne SAFRA Tampines','Home gym'];
@@ -564,7 +764,7 @@ function GymFilter({workouts,value,onChange}){
 }
 function matchingExercise(w,entry){
   if(!w||!entry||!norm(entry.equipment)||!norm(entry.group)||!norm(entry.name))return null;
-  return w.exercises.find(e=>norm(e.equipment)===norm(entry.equipment)&&norm(e.group)===norm(entry.group)&&norm(e.name)===norm(entry.name)&&norm(e.emphasis)===norm(entry.emphasis)&&e.side===entry.side)||null;
+  return w.exercises.find(e=>sameV4Exercise(e,entry))||null;
 }
 const validSet=s=>s&&s.kg!==''&&s.reps!==''&&Number.isFinite(Number(s.kg))&&Number(s.kg)>=0&&Number.isInteger(Number(s.reps))&&Number(s.reps)>0;
 function lastDraftSet(draft,entry){
@@ -625,17 +825,17 @@ function RestTimer({seconds,deadline,onDuration,onStart,onReset}){
 }
 
 return {LocationField,GymFilter,gymChoices,gymName,filterGym,previousPerformance,lastDraftSet,LastPerformance,RpeSelect,RestTimer,allLocations};})();
-const BackupPanel=(()=>{const {backupJSON,parseBackup,parseGymCSV,mergeWorkouts,readWorkouts}=Storage;const {readFavourites,mergeFavourites,BACKUP_KEY,readResources,mergeResources,cleanResources}=V4;
+const BackupPanel=(()=>{const {backupJSON,parseBackup,parseGymCSV,mergeWorkouts,readWorkouts}=Storage;const {readFavourites,mergeFavourites,BACKUP_KEY,readResources,mergeResources,cleanResources,readProfiles,mergeProfiles,cleanProfiles,readRoutines,mergeRoutines,cleanRoutines,readPreferences,writePreferences}=V4;
 
 
 const {createElement:h,useRef,useState}=react();
-function BackupPanel({workouts,onImported,onFavourites,onResources}) {
+function BackupPanel({workouts,onImported,onFavourites,onResources,onProfiles,onRoutines,onPreferences}) {
   const fileRef=useRef(null),[message,setMessage]=useState(''),[error,setError]=useState(false),[lastBackup,setLastBackup]=useState(()=>{try{return localStorage.getItem(BACKUP_KEY)||''}catch{return ''}});
   function report(text,isError=false){setMessage(text);setError(isError);}
   function exportBackup(){
     try{
       const records=readWorkouts();
-      const url=URL.createObjectURL(new Blob([backupJSON(records,readFavourites(),readResources())],{type:'application/json'}));
+      const url=URL.createObjectURL(new Blob([backupJSON(records,readFavourites(),readResources(),{profiles:readProfiles(),routines:readRoutines(),preferences:readPreferences()})],{type:'application/json'}));
       const a=document.createElement('a');
       a.href=url;a.download='gym-log-backup-'+new Date().toISOString().slice(0,10)+'.json';
       document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -651,16 +851,16 @@ function BackupPanel({workouts,onImported,onFavourites,onResources}) {
       const raw=await file.text();const records=csv?parseGymCSV(raw):parseBackup(raw);
       const data=csv?{}:JSON.parse(raw);
       const favouriteItems=Array.isArray(data.favourites)?data.favourites:[];
-      const resourceItems=cleanResources(data.resources);
-      if(!records.length&&!favouriteItems.length&&!resourceItems.length){report('There are no workouts, favourites or resources in this file.');return;}
-      const notice=csv?' CSV cannot always distinguish workouts with identical session details. Review your history afterwards.':'';
-      if(!window.confirm('Import '+records.length+' workout(s)? Existing records will be kept and duplicates skipped.'+notice))return;
-      const result=mergeWorkouts(records);onImported(result.workouts);if(Array.isArray(favouriteItems)&&favouriteItems.length){onFavourites?.(mergeFavourites(favouriteItems));}if(resourceItems.length){onResources?.(mergeResources(resourceItems));}
-      report(result.added+' workout(s) imported; '+result.skipped+' duplicate(s) skipped. Favourites and resources merged when included.');
+      const resourceItems=cleanResources(data.resources),profileItems=cleanProfiles(data.profiles),routineItems=cleanRoutines(data.routines),hasPrefs=!!data.preferences&&typeof data.preferences==='object'&&!Array.isArray(data.preferences);
+      if(!records.length&&!favouriteItems.length&&!resourceItems.length&&!profileItems.length&&!routineItems.length&&!hasPrefs){report('There are no workouts, favourites, resources, profiles or routines in this file.');return;}
+      const notice=csv&&!records.hasStableIds?' Older CSV files without workout IDs cannot always distinguish workouts with identical session details. Review your history afterwards.':'';
+      if(!window.confirm('Import '+records.length+' workout(s)? Existing records will be kept and duplicates skipped. Personal libraries and routines will be merged.'+notice))return;
+      const result=mergeWorkouts(records,localStorage,{dedupeContent:csv&&!records.hasStableIds});onImported(result.workouts);if(Array.isArray(favouriteItems)&&favouriteItems.length){onFavourites?.(mergeFavourites(favouriteItems));}if(resourceItems.length){onResources?.(mergeResources(resourceItems));}if(profileItems.length)onProfiles?.(mergeProfiles(profileItems));if(routineItems.length)onRoutines?.(mergeRoutines(routineItems));if(hasPrefs&&window.confirm('Apply the weekly goal, rest timer and keep-values preferences from this backup?'))onPreferences?.(writePreferences(data.preferences));
+      report(result.added+' workout(s) imported; '+result.skipped+' duplicate(s) skipped. Personal data merged when included.');
     }catch(e){report(e.message||'Unable to import the backup.',true);}
   }
   return h('section',{className:'panel backup-panel'},[
-    h('div',{key:'text'},[h('h2',{key:'title'},'Data & backup'),h('p',{key:'desc'},'Saved workouts stay in this browser. Download a JSON backup regularly. JSON includes workout history, favourites and saved links. CSV imports are supported.'),h('small',{key:'date'},lastBackup?'Last backup requested: '+new Date(lastBackup).toLocaleString('en-SG'):'No backup requested yet on this device.')]),
+    h('div',{key:'text'},[h('h2',{key:'title'},'Data & backup'),h('p',{key:'desc'},'Saved workouts stay in this browser. Download a JSON backup regularly. JSON includes saved workout history, favourites, links, personal exercises, routines and preferences. CSV imports are supported.'),h('small',{key:'date'},lastBackup?'Last backup requested: '+new Date(lastBackup).toLocaleString('en-SG')+(Date.now()-Date.parse(lastBackup)>7*86400000?' · Consider a fresh backup.':''):'No backup requested yet on this device.')]),
     h('div',{key:'buttons',className:'backup-actions'},[
       h('button',{key:'export',className:'secondary',onClick:exportBackup},'Export JSON backup'),
       h('button',{key:'import',className:'secondary',onClick:()=>fileRef.current?.click()},'Import JSON / CSV'),
@@ -982,9 +1182,10 @@ function StrengthComparison({
 function TrainingResources({
   resources = [],
   onResources,
-  compact = false
+  compact = false,
+  initialExpanded = true
 }) {
-  const [expanded, setExpanded] = useState(!compact),
+  const [expanded, setExpanded] = useState(initialExpanded && !compact),
     [add, setAdd] = useState(false),
     [title, setTitle] = useState(''),
     [url, setUrl] = useState(''),
@@ -1160,7 +1361,1044 @@ function TrainingResources({
 }
 
 return {CoveragePanel,LibraryDialog,StrengthComparison,TrainingResources};})();
-const App=(()=>{const {useEffect,useMemo,useState}=react();const {localRequest}=Storage;const {LocationField,GymFilter,gymChoices,gymName,filterGym,previousPerformance,lastDraftSet,LastPerformance,RpeSelect,RestTimer,allLocations}=Training;const {muscleEmphases,emphasisOf,exerciseIdentity,readFavourites,writeFavourites,v4Library,fullBodyIds,sameV4Exercise,readResources,writeResources}=V4;const {CoveragePanel,LibraryDialog,StrengthComparison,TrainingResources}=UI;const {Activity,CalendarDays,ChartNoAxesCombined,Check,ChevronLeft,ChevronRight,CirclePlus,Clock,Download,Dumbbell,History,LayoutDashboard,Pencil,Plus,Repeat2,Save,Search,Target,Trash2,TrendingUp,Weight,X}=Icons;const { jsx : _jsx, jsxs : _jsxs, Fragment : _Fragment }=jsxRuntime;
+const UI5=(()=>{const {useState}=react();const {cleanSetup,setupSummary,setupIdentity,setupOf,cleanProfile,cleanResourceUrl,cleanRoutines,newId,v4Library,coverageOf,compareSessions,sideTrends,matchWeights,calendarMonth,exerciseIdentity,setupFields}=V4;const { jsx : _jsx, jsxs : _jsxs, Fragment : _Fragment }=jsxRuntime;
+const nice = n => n == null ? '—' : Number(n).toLocaleString('en-SG', {
+  maximumFractionDigits: 2
+});
+function SetupEditor({
+  value = {},
+  onChange,
+  suggestions = [],
+  initialOpen = false
+}) {
+  const [open, setOpen] = useState(initialOpen);
+  const set = (k, v) => onChange({
+    ...value,
+    [k]: v
+  });
+  return _jsxs("div", {
+    className: "v5-setup",
+    children: [_jsxs("div", {
+      className: "v5-inline-head",
+      children: [_jsxs("div", {
+        children: [_jsxs("strong", {
+          children: ["Equipment setup ", _jsx("span", {
+            className: "muted",
+            children: "(optional)"
+          })]
+        }), setupSummary(value) && _jsx("p", {
+          className: "v5-setup-summary",
+          children: setupSummary(value)
+        })]
+      }), _jsx("button", {
+        type: "button",
+        className: "secondary small",
+        "aria-expanded": open,
+        onClick: () => setOpen(x => !x),
+        children: open ? 'Hide setup' : 'Edit setup'
+      })]
+    }), open && _jsxs(_Fragment, {
+      children: [_jsxs("div", {
+        className: "v5-fields",
+        children: [suggestions.length > 0 && _jsxs("label", {
+          className: "v5-wide",
+          children: ["Previously used setups", _jsxs("select", {
+            value: "",
+            "aria-label": "Previously used setups",
+            onChange: e => {
+              if (e.target.value !== '') onChange({
+                ...suggestions[Number(e.target.value)]
+              });
+            },
+            children: [_jsx("option", {
+              value: "",
+              children: "Choose a setup\u2026"
+            }), suggestions.map((s, i) => _jsx("option", {
+              value: i,
+              children: setupSummary(s)
+            }, setupIdentity(s)))]
+          })]
+        }), _jsxs("label", {
+          children: ["Machine / model", _jsx("input", {
+            "aria-label": "Machine / model",
+            maxLength: 100,
+            placeholder: "e.g. Life Fitness DAP No. 1",
+            value: value.machine || '',
+            onChange: e => set('machine', e.target.value)
+          })]
+        }), _jsxs("label", {
+          children: ["Attachment", _jsx("input", {
+            "aria-label": "Attachment",
+            maxLength: 100,
+            placeholder: "e.g. Rope, straight bar",
+            value: value.attachment || '',
+            onChange: e => set('attachment', e.target.value)
+          })]
+        }), _jsxs("label", {
+          children: ["Pulley height / position", _jsx("input", {
+            "aria-label": "Pulley height / position",
+            maxLength: 100,
+            placeholder: "e.g. 18, chest height",
+            value: value.height || '',
+            onChange: e => set('height', e.target.value)
+          })]
+        }), _jsxs("label", {
+          children: ["Pulleys used", _jsxs("select", {
+            "aria-label": "Pulleys used",
+            value: value.pulleys || '',
+            onChange: e => set('pulleys', e.target.value),
+            children: [_jsx("option", {
+              value: "",
+              children: "Not recorded"
+            }), _jsx("option", {
+              value: "1",
+              children: "One pulley"
+            }), _jsx("option", {
+              value: "2",
+              children: "Two pulleys"
+            })]
+          })]
+        }), _jsxs("label", {
+          children: ["Pulley ratio (if known)", _jsx("input", {
+            "aria-label": "Pulley ratio",
+            maxLength: 100,
+            placeholder: "e.g. 4:1",
+            value: value.ratio || '',
+            onChange: e => set('ratio', e.target.value)
+          })]
+        }), _jsxs("label", {
+          children: ["Weight entered represents", _jsx("select", {
+            "aria-label": "Weight basis",
+            value: value.weightBasis || '',
+            onChange: e => set('weightBasis', e.target.value),
+            children: ['', 'Displayed load', 'Per pulley', 'Per dumbbell', 'Total load', 'Added load'].map(x => _jsx("option", {
+              value: x,
+              children: x || 'Not recorded'
+            }, x))
+          })]
+        })]
+      }), _jsx("p", {
+        className: "muted v4-small",
+        children: "Log the weight as shown or measured. No pulley conversion is assumed; setups are compared separately."
+      }), _jsx("button", {
+        type: "button",
+        className: "text-button",
+        onClick: () => onChange({}),
+        children: "Clear setup"
+      })]
+    })]
+  });
+}
+function ProfileDialog({
+  initial,
+  onClose,
+  onSave,
+  profiles
+}) {
+  const [p, setP] = useState({
+      ...initial,
+      setup: initial.setup || {},
+      side: initial.side || 'Both'
+    }),
+    [message, setMessage] = useState('');
+  const set = (k, v) => setP(x => ({
+    ...x,
+    [k]: v
+  }));
+  function save() {
+    var _p$guide;
+    if ((_p$guide = p.guide) !== null && _p$guide !== void 0 && _p$guide.trim() && !cleanResourceUrl(p.guide)) {
+      setMessage('Use a valid https:// reference URL.');
+      return;
+    }
+    const candidate = cleanProfile({
+      ...p,
+      id: p.id || newId()
+    });
+    if (!candidate) {
+      setMessage('Enter equipment, muscle group and exercise name.');
+      return;
+    }
+    const duplicate = profiles.find(x => x.id !== candidate.id && exerciseIdentity(x) === exerciseIdentity(candidate));
+    if (duplicate) {
+      setMessage('This exercise setup is already in your personal library. Edit that profile instead.');
+      return;
+    }
+    try {
+      onSave(candidate);
+    } catch {
+      setMessage('Could not save this exercise. Check browser storage.');
+    }
+  }
+  return _jsx("div", {
+    className: "overlay",
+    onClick: onClose,
+    children: _jsxs("div", {
+      className: "modal v5-modal",
+      role: "dialog",
+      "aria-modal": "true",
+      "aria-label": "Personal exercise",
+      onClick: e => e.stopPropagation(),
+      children: [_jsxs("div", {
+        className: "modal-head",
+        children: [_jsxs("div", {
+          children: [_jsx("h2", {
+            children: p.id ? 'Edit personal exercise' : 'Save personal exercise'
+          }), _jsx("p", {
+            children: "Manual fields; reuse this setup later."
+          })]
+        }), _jsx("button", {
+          className: "icon-button",
+          type: "button",
+          "aria-label": "Close personal exercise",
+          onClick: onClose,
+          children: "\u2715"
+        })]
+      }), _jsxs("div", {
+        className: "v5-modal-body",
+        children: [_jsxs("div", {
+          className: "v5-fields",
+          children: [_jsxs("label", {
+            children: ["Equipment", _jsx("input", {
+              "aria-label": "Profile equipment",
+              value: p.equipment || '',
+              maxLength: 100,
+              onChange: e => set('equipment', e.target.value)
+            })]
+          }), _jsxs("label", {
+            children: ["Muscle group", _jsx("input", {
+              "aria-label": "Profile muscle group",
+              value: p.group || '',
+              maxLength: 80,
+              onChange: e => set('group', e.target.value)
+            })]
+          }), _jsxs("label", {
+            className: "v5-wide",
+            children: ["Exercise name", _jsx("input", {
+              "aria-label": "Profile exercise name",
+              value: p.name || '',
+              maxLength: 100,
+              onChange: e => set('name', e.target.value)
+            })]
+          }), _jsxs("label", {
+            children: ["Emphasis", _jsx("input", {
+              "aria-label": "Profile emphasis",
+              value: p.emphasis || '',
+              maxLength: 80,
+              onChange: e => set('emphasis', e.target.value)
+            })]
+          }), _jsxs("label", {
+            children: ["Training side", _jsx("select", {
+              "aria-label": "Profile side",
+              value: p.side,
+              onChange: e => set('side', e.target.value),
+              children: ['Right', 'Left', 'Both'].map(x => _jsx("option", {
+                children: x
+              }, x))
+            })]
+          })]
+        }), _jsx(SetupEditor, {
+          value: p.setup,
+          onChange: v => set('setup', v),
+          initialOpen: true
+        }), _jsxs("label", {
+          children: ["Guide website / YouTube URL", _jsx("input", {
+            "aria-label": "Profile guide URL",
+            maxLength: 2048,
+            value: p.guide || '',
+            onChange: e => set('guide', e.target.value),
+            placeholder: "https://...",
+            inputMode: "url"
+          })]
+        }), _jsxs("label", {
+          children: ["Setup notes / technique reminders", _jsx("textarea", {
+            "aria-label": "Profile notes",
+            value: p.notes || '',
+            maxLength: 1000,
+            rows: "3",
+            onChange: e => set('notes', e.target.value)
+          })]
+        }), message && _jsx("p", {
+          role: "alert",
+          className: "entry-error",
+          children: message
+        })]
+      }), _jsxs("div", {
+        className: "modal-actions",
+        children: [_jsx("button", {
+          type: "button",
+          className: "secondary",
+          onClick: onClose,
+          children: "Cancel"
+        }), _jsx("button", {
+          type: "button",
+          className: "primary",
+          onClick: save,
+          children: "Save exercise"
+        })]
+      })]
+    })
+  });
+}
+function PersonalLibrary({
+  profiles,
+  routines,
+  onUseProfile,
+  onEditProfile,
+  onDeleteProfile,
+  onNewProfile,
+  onLoadRoutine,
+  onEditRoutine,
+  onDeleteRoutine,
+  onNewRoutine
+}) {
+  const [q, setQ] = useState('');
+  const shown = profiles.filter(p => [p.name, p.group, p.equipment, p.emphasis, setupSummary(p.setup), p.notes].join(' ').toLowerCase().includes(q.toLowerCase()));
+  return _jsxs(_Fragment, {
+    children: [_jsxs("section", {
+      className: "panel",
+      children: [_jsxs("div", {
+        className: "panel-head",
+        children: [_jsxs("div", {
+          children: [_jsx("h2", {
+            children: "My routines"
+          }), _jsx("p", {
+            children: "Reusable plans with blank sets, never pre-logged workout results."
+          })]
+        }), _jsx("button", {
+          type: "button",
+          className: "primary small",
+          onClick: onNewRoutine,
+          children: "+ Create routine"
+        })]
+      }), routines.length ? _jsx("div", {
+        className: "v5-list",
+        children: routines.map(r => _jsxs("article", {
+          className: "v5-library-row",
+          children: [_jsxs("div", {
+            children: [_jsx("strong", {
+              children: r.name
+            }), _jsxs("p", {
+              children: [r.exercises.length, " exercises \xB7 ", r.exercises.reduce((n, e) => n + e.plan.length, 0), " planned sets"]
+            }), _jsx("small", {
+              children: r.exercises.map(e => e.name + ' (' + e.side + ')').join(' · ')
+            })]
+          }), _jsxs("div", {
+            className: "v5-row-actions",
+            children: [_jsx("button", {
+              type: "button",
+              className: "primary small",
+              onClick: () => onLoadRoutine(r),
+              children: "Start"
+            }), _jsx("button", {
+              type: "button",
+              className: "secondary small",
+              onClick: () => onEditRoutine(r),
+              children: "Edit"
+            }), _jsx("button", {
+              type: "button",
+              className: "secondary small",
+              onClick: () => onDeleteRoutine(r),
+              children: "Remove"
+            })]
+          })]
+        }, r.id))
+      }) : _jsx("p", {
+        className: "muted",
+        children: "Create a routine here, or save any logged workout as a routine."
+      })]
+    }), _jsxs("section", {
+      className: "panel",
+      children: [_jsxs("div", {
+        className: "panel-head",
+        children: [_jsxs("div", {
+          children: [_jsx("h2", {
+            children: "My exercises"
+          }), _jsx("p", {
+            children: "Equipment, attachments, guides and setup notes."
+          })]
+        }), _jsx("button", {
+          type: "button",
+          className: "primary small",
+          onClick: onNewProfile,
+          children: "+ Add exercise"
+        })]
+      }), _jsxs("label", {
+        children: ["Find personal exercises", _jsx("input", {
+          "aria-label": "Find personal exercises",
+          placeholder: "Search name, attachment or machine",
+          value: q,
+          onChange: e => setQ(e.target.value)
+        })]
+      }), shown.length ? _jsx("div", {
+        className: "v5-list",
+        children: shown.map(p => _jsxs("article", {
+          className: "v5-library-row",
+          children: [_jsxs("div", {
+            children: [_jsx("strong", {
+              children: p.name
+            }), _jsxs("p", {
+              children: [p.equipment, " \xB7 ", p.group, p.emphasis ? ' / ' + p.emphasis : '', " \xB7 ", p.side]
+            }), setupSummary(p.setup) && _jsx("small", {
+              children: setupSummary(p.setup)
+            }), p.notes && _jsx("p", {
+              className: "v5-profile-note",
+              children: p.notes
+            }), p.guide && _jsx("a", {
+              href: p.guide,
+              target: "_blank",
+              rel: "noopener noreferrer",
+              children: "\u2197 Exercise guide"
+            })]
+          }), _jsxs("div", {
+            className: "v5-row-actions",
+            children: [_jsx("button", {
+              type: "button",
+              className: "primary small",
+              onClick: () => onUseProfile(p),
+              children: "Use"
+            }), _jsx("button", {
+              type: "button",
+              className: "secondary small",
+              onClick: () => onEditProfile(p),
+              children: "Edit"
+            }), _jsx("button", {
+              type: "button",
+              className: "secondary small",
+              onClick: () => onDeleteProfile(p),
+              children: "Remove"
+            })]
+          })]
+        }, p.id))
+      }) : _jsx("p", {
+        className: "muted v4-small",
+        children: q ? 'No matching personal exercises.' : 'Create an exercise here or save the current setup while logging.'
+      })]
+    })]
+  });
+}
+function RoutineDialog({
+  initial,
+  profiles,
+  onClose,
+  onSave,
+  routines
+}) {
+  const [name, setName] = useState(initial.name || ''),
+    [exercises, setExercises] = useState(initial.exercises || []),
+    [chosen, setChosen] = useState(''),
+    [message, setMessage] = useState('');
+  const library = [...profiles, ...v4Library.map(e => ({
+    ...e,
+    setup: {
+      attachment: e.attachment,
+      height: e.height,
+      pulleys: String(e.pulleys)
+    }
+  }))];
+  function add() {
+    const p = library[Number(chosen)];
+    if (chosen === '' || !p || exercises.length >= 100) return;
+    setExercises(x => [...x, {
+      name: p.name,
+      group: p.group,
+      equipment: p.equipment,
+      side: p.side,
+      emphasis: p.emphasis,
+      ...setupOf(p.setup),
+      plan: ['Working']
+    }]);
+    setChosen('');
+  }
+  function modify(i, fn) {
+    setExercises(x => x.map((e, j) => j === i ? fn(e) : e));
+  }
+  function save() {
+    const r = cleanRoutines([{
+      id: initial.id || newId(),
+      name,
+      exercises
+    }])[0];
+    if (!r) {
+      setMessage('Enter a routine name and add at least one exercise.');
+      return;
+    }
+    if (routines.some(x => x.id !== r.id && x.name.trim().toLowerCase() === r.name.toLowerCase())) {
+      setMessage('Choose a different name or edit the existing routine.');
+      return;
+    }
+    try {
+      onSave(r);
+    } catch {
+      setMessage('Could not save routine. Check browser storage.');
+    }
+  }
+  return _jsx("div", {
+    className: "overlay",
+    onClick: onClose,
+    children: _jsxs("div", {
+      className: "modal v5-modal",
+      role: "dialog",
+      "aria-modal": "true",
+      "aria-label": "Workout routine",
+      onClick: e => e.stopPropagation(),
+      children: [_jsxs("div", {
+        className: "modal-head",
+        children: [_jsxs("div", {
+          children: [_jsx("h2", {
+            children: initial.id ? 'Edit routine' : 'Create routine'
+          }), _jsx("p", {
+            children: "Sets are planned, not logged."
+          })]
+        }), _jsx("button", {
+          type: "button",
+          "aria-label": "Close routine",
+          className: "icon-button",
+          onClick: onClose,
+          children: "\u2715"
+        })]
+      }), _jsxs("div", {
+        className: "v5-modal-body",
+        children: [_jsxs("label", {
+          children: ["Routine name", _jsx("input", {
+            "aria-label": "Routine name",
+            value: name,
+            maxLength: 100,
+            placeholder: "e.g. Cable full body",
+            onChange: e => setName(e.target.value)
+          })]
+        }), _jsxs("div", {
+          className: "v5-picker-row",
+          children: [_jsxs("label", {
+            children: ["Add exercise to routine", _jsxs("select", {
+              "aria-label": "Add exercise to routine",
+              value: chosen,
+              onChange: e => setChosen(e.target.value),
+              children: [_jsx("option", {
+                value: "",
+                children: "Choose an exercise\u2026"
+              }), library.map((p, i) => _jsxs("option", {
+                value: i,
+                children: [p.name, " \xB7 ", p.group, " \xB7 ", i < profiles.length ? 'My exercise' : 'Cable library']
+              }, i))]
+            })]
+          }), _jsx("button", {
+            type: "button",
+            className: "secondary",
+            disabled: chosen === '',
+            onClick: add,
+            children: "+ Add"
+          })]
+        }), _jsx("div", {
+          className: "v5-list",
+          children: exercises.map((e, i) => _jsxs("div", {
+            className: "v5-routine-item",
+            children: [_jsxs("strong", {
+              children: [i + 1, ". ", e.name]
+            }), _jsxs("p", {
+              children: [e.equipment, " \xB7 ", e.group, e.emphasis ? ' / ' + e.emphasis : '']
+            }), setupSummary(e.setup) && _jsx("small", {
+              children: setupSummary(e.setup)
+            }), _jsxs("div", {
+              className: "v5-fields",
+              children: [_jsxs("label", {
+                children: ["Side", _jsx("select", {
+                  "aria-label": 'Routine exercise ' + (i + 1) + ' side',
+                  value: e.side,
+                  onChange: ev => modify(i, x => ({
+                    ...x,
+                    side: ev.target.value
+                  })),
+                  children: ['Right', 'Left', 'Both'].map(s => _jsx("option", {
+                    children: s
+                  }, s))
+                })]
+              }), _jsxs("label", {
+                children: ["Planned sets", _jsx("select", {
+                  "aria-label": 'Routine exercise ' + (i + 1) + ' planned sets',
+                  value: e.plan.length,
+                  onChange: ev => modify(i, x => ({
+                    ...x,
+                    plan: Array.from({
+                      length: Number(ev.target.value)
+                    }, (_, j) => x.plan[j] || 'Working')
+                  })),
+                  children: [...new Set([...Array.from({
+                    length: 20
+                  }, (_, j) => j + 1), e.plan.length])].sort((a, b) => a - b).map(n => _jsx("option", {
+                    children: n
+                  }, n))
+                })]
+              })]
+            }), _jsxs("div", {
+              className: "v5-row-actions",
+              children: [_jsx("button", {
+                type: "button",
+                className: "secondary small",
+                disabled: i === 0,
+                onClick: () => setExercises(x => x.map((v, j) => j === i - 1 ? x[i] : j === i ? x[i - 1] : v)),
+                children: "Move up"
+              }), _jsx("button", {
+                type: "button",
+                className: "secondary small",
+                disabled: i === exercises.length - 1,
+                onClick: () => setExercises(x => x.map((v, j) => j === i + 1 ? x[i] : j === i ? x[i + 1] : v)),
+                children: "Move down"
+              }), _jsx("button", {
+                type: "button",
+                className: "secondary small",
+                onClick: () => setExercises(x => x.filter((_, j) => i !== j)),
+                children: "Remove"
+              })]
+            })]
+          }, i))
+        }), message && _jsx("p", {
+          role: "alert",
+          className: "entry-error",
+          children: message
+        })]
+      }), _jsxs("div", {
+        className: "modal-actions",
+        children: [_jsx("button", {
+          type: "button",
+          className: "secondary",
+          onClick: onClose,
+          children: "Cancel"
+        }), _jsx("button", {
+          type: "button",
+          className: "primary",
+          onClick: save,
+          children: "Save routine"
+        })]
+      })]
+    })
+  });
+}
+function SessionCompare({
+  workouts,
+  draft,
+  entry
+}) {
+  const c = compareSessions(workouts, draft, entry);
+  if (!(c !== null && c !== void 0 && c.previous)) return null;
+  const {
+    previous: p,
+    current: n
+  } = c;
+  const delta = p.volume > 0 && n.sets ? (n.volume - p.volume) / p.volume * 100 : null;
+  const stats = (s, label) => _jsxs("div", {
+    className: "v5-stat-compare",
+    children: [_jsx("span", {
+      children: label
+    }), _jsx("strong", {
+      children: s.sets ? nice(s.max) + ' kg' : '—'
+    }), _jsx("small", {
+      children: s.sets ? s.sets + ' sets · ' + s.reps + ' reps · ' + nice(s.volume) + ' kg volume' : 'No completed working sets'
+    }), _jsx("div", {
+      className: "v5-compare-sets",
+      children: s.items.map((x, i) => _jsxs("span", {
+        children: [x.reps, " \xD7 ", nice(x.kg), " kg"]
+      }, i))
+    })]
+  });
+  return _jsxs("div", {
+    className: "v5-comparison",
+    children: [_jsxs("div", {
+      className: "v5-inline-head",
+      children: [_jsx("strong", {
+        children: "Session comparison"
+      }), _jsx("small", {
+        children: "Same exercise, side, gym and setup"
+      })]
+    }), _jsxs("div", {
+      className: "v5-compare-grid",
+      children: [stats(p, 'Previous · ' + p.date), stats(n, 'This workout so far')]
+    }), delta !== null && _jsxs("p", {
+      className: "muted v4-small",
+      children: [delta >= 0 ? '+' : '', nice(delta), "% recorded volume vs last session (provisional until you finish)."]
+    })]
+  });
+}
+function TrainingCalendar({
+  workouts,
+  onDate
+}) {
+  const [offset, setOffset] = useState(0);
+  const now = new Date(),
+    d = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+  const cal = calendarMonth(d.getFullYear(), d.getMonth(), workouts);
+  const count = cal.dates.reduce((n, x) => n + x.count, 0);
+  return _jsxs("section", {
+    className: "panel",
+    children: [_jsxs("div", {
+      className: "panel-head",
+      children: [_jsxs("div", {
+        children: [_jsx("h2", {
+          children: "Training calendar"
+        }), _jsxs("p", {
+          children: [count, " workouts \xB7 ", cal.dates.filter(x => x.count).length, " training days"]
+        })]
+      }), _jsxs("div", {
+        className: "week-switch",
+        children: [_jsx("button", {
+          type: "button",
+          "aria-label": "Previous month",
+          onClick: () => setOffset(x => x - 1),
+          children: "\u2039"
+        }), _jsx("span", {
+          children: d.toLocaleDateString('en-SG', {
+            month: 'short',
+            year: 'numeric'
+          })
+        }), _jsx("button", {
+          type: "button",
+          "aria-label": "Next month",
+          disabled: offset >= 0,
+          onClick: () => setOffset(x => x + 1),
+          children: "\u203A"
+        })]
+      })]
+    }), _jsxs("div", {
+      className: "v5-calendar",
+      children: [['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(s => _jsx("div", {
+        className: "v5-cal-label",
+        children: s
+      }, s)), Array.from({
+        length: cal.offset
+      }, (_, i) => _jsx("div", {}, 'empty' + i)), cal.dates.map(x => _jsxs("button", {
+        type: "button",
+        disabled: !x.count,
+        title: x.count + ' workout(s)',
+        "aria-label": x.date + ', ' + x.count + ' workouts',
+        className: x.count ? 'trained' : '',
+        onClick: () => onDate(x.date),
+        children: [x.day, x.count > 0 && _jsx("small", {
+          children: x.count
+        })]
+      }, x.date))]
+    }), _jsx("p", {
+      className: "muted v4-small",
+      children: "Select a workout day to see its history."
+    })]
+  });
+}
+function MuscleMap({
+  workouts
+}) {
+  const [period, setPeriod] = useState('week');
+  const date = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const now = new Date(),
+    today = date(now),
+    monday = new Date(now);
+  monday.setDate(now.getDate() - (now.getDay() + 6) % 7);
+  const month = new Date(now.getFullYear(), now.getMonth(), 1);
+  const start = period === 'today' ? today : period === 'week' ? date(monday) : date(month);
+  const {
+    groups,
+    regions
+  } = coverageOf(workouts.filter(w => w.date >= start && w.date <= today));
+  const cell = (group, label = group) => _jsxs("div", {
+    className: 'v5-map-region ' + (groups.get(group) ? 'hit' : ''),
+    title: group + ' · ' + (groups.get(group) || 0) + ' working sets',
+    children: [_jsx("span", {
+      children: label
+    }), _jsx("strong", {
+      children: groups.get(group) || 0
+    })]
+  });
+  const panel = front => _jsxs("div", {
+    className: "v5-map-side",
+    children: [_jsx("h3", {
+      children: front ? 'Front' : 'Back'
+    }), _jsx("div", {
+      className: "v5-map-head"
+    }), _jsx("div", {
+      className: "v5-map-shoulder",
+      children: cell('Shoulders')
+    }), _jsxs("div", {
+      className: "v5-map-upper",
+      children: [cell(front ? 'Biceps' : 'Triceps'), cell(front ? 'Chest' : 'Back'), cell('Forearms')]
+    }), _jsx("div", {
+      className: "v5-map-middle",
+      children: cell(front ? 'Core' : 'Glutes')
+    }), _jsxs("div", {
+      className: "v5-map-legs",
+      children: [cell(front ? 'Quadriceps' : 'Hamstrings'), cell(front ? 'Hip adductors' : 'Hip abductors')]
+    }), _jsx("div", {
+      className: "v5-map-legs",
+      children: cell(front ? 'Tibialis anterior' : 'Calves', front ? 'Shin' : 'Calves')
+    })]
+  });
+  return _jsxs("section", {
+    className: "panel",
+    children: [_jsxs("div", {
+      className: "panel-head",
+      children: [_jsxs("div", {
+        children: [_jsx("h2", {
+          children: "Muscle map"
+        }), _jsx("p", {
+          children: "Working sets explicitly recorded to each muscle group."
+        })]
+      }), _jsx("label", {
+        className: "v5-compact-label",
+        children: _jsxs("select", {
+          "aria-label": "Muscle map period",
+          value: period,
+          onChange: e => setPeriod(e.target.value),
+          children: [_jsx("option", {
+            value: "today",
+            children: "Today"
+          }), _jsx("option", {
+            value: "week",
+            children: "This week"
+          }), _jsx("option", {
+            value: "month",
+            children: "This month"
+          })]
+        })
+      })]
+    }), _jsxs("div", {
+      className: "v5-map-grid",
+      children: [panel(true), panel(false)]
+    }), _jsxs("div", {
+      className: "v5-map-legend",
+      children: [_jsxs("span", {
+        children: [_jsx("i", {
+          className: "hit"
+        }), " Trained"]
+      }), _jsxs("span", {
+        children: [_jsx("i", {}), " Not logged"]
+      })]
+    }), _jsx("p", {
+      className: "muted v4-small",
+      children: "Schematic body regions, not an anatomical diagnosis. Repeated groups show the same total; secondary muscles are not inferred. See coverage details for muscle emphasis."
+    })]
+  });
+}
+const sideColors = {
+  Right: '#cafa66',
+  Left: '#75c5ff',
+  Both: '#e9b7ff'
+};
+function SideTrendPanel({
+  workouts,
+  exercise,
+  allLocations = false
+}) {
+  var _weights$;
+  const [metric, setMetric] = useState('max'),
+    [chosenWeight, setChosenWeight] = useState('');
+  if (!exercise) return null;
+  const weights = matchWeights(workouts, exercise),
+    selected = weights.includes(Number(chosenWeight)) && chosenWeight !== '' ? Number(chosenWeight) : (_weights$ = weights[0]) !== null && _weights$ !== void 0 ? _weights$ : null;
+  const rows = sideTrends(workouts, exercise, metric, selected),
+    sides = ['Right', 'Left', 'Both'].filter(s => rows.some(r => r[s] !== null));
+  const title = metric === 'max' ? 'Maximum working weight (kg)' : metric === 'volume' ? 'Recorded working volume (kg × reps)' : metric === 'reps' ? 'Total working reps' : 'Best reps at ' + (selected === null ? 'selected' : nice(selected) + ' kg');
+  const max = Math.max(1, ...rows.flatMap(r => sides.map(s => {
+      var _r$s;
+      return (_r$s = r[s]) !== null && _r$s !== void 0 ? _r$s : 0;
+    }))) * 1.1,
+    w = 640,
+    h = 220,
+    l = 62,
+    r = 18,
+    t = 12,
+    b = 32,
+    x = i => rows.length === 1 ? (l + w - r) / 2 : l + i * (w - l - r) / Math.max(1, rows.length - 1),
+    y = v => h - b - v / max * (h - t - b);
+  return _jsxs("section", {
+    className: "panel",
+    children: [_jsx("div", {
+      className: "panel-head",
+      children: _jsxs("div", {
+        children: [_jsx("h2", {
+          children: "Side-by-side progression"
+        }), _jsxs("p", {
+          children: [exercise.name, " \xB7 ", setupSummary(exercise.setup) || 'Setup not specified']
+        })]
+      })
+    }), _jsxs("div", {
+      className: "v5-fields",
+      children: [_jsxs("label", {
+        children: ["Metric", _jsxs("select", {
+          "aria-label": "Progress comparison metric",
+          value: metric,
+          onChange: e => setMetric(e.target.value),
+          children: [_jsx("option", {
+            value: "max",
+            children: "Heaviest working weight"
+          }), _jsx("option", {
+            value: "reps",
+            children: "Total working reps"
+          }), _jsx("option", {
+            value: "volume",
+            children: "Working volume"
+          }), _jsx("option", {
+            value: "atWeight",
+            children: "Most reps at the same weight"
+          })]
+        })]
+      }), metric === 'atWeight' && _jsxs("label", {
+        children: ["Weight (kg)", _jsx("select", {
+          "aria-label": "Comparison weight",
+          value: selected !== null && selected !== void 0 ? selected : '',
+          onChange: e => setChosenWeight(e.target.value),
+          children: weights.length ? weights.map(v => _jsxs("option", {
+            value: v,
+            children: [nice(v), " kg"]
+          }, v)) : _jsx("option", {
+            value: "",
+            children: "No matching weights"
+          })
+        })]
+      })]
+    }), _jsx("h3", {
+      className: "v5-chart-title",
+      children: title
+    }), rows.length ? _jsxs(_Fragment, {
+      children: [_jsx("div", {
+        className: "graph-scroll",
+        children: _jsxs("svg", {
+          viewBox: '0 0 ' + w + ' ' + h,
+          className: "graph",
+          role: "img",
+          "aria-label": title + ' by training date, separately for right, left and both sides',
+          children: [[0, 1, 2, 3, 4].map(i => _jsxs("g", {
+            children: [_jsx("line", {
+              x1: l,
+              x2: w - r,
+              y1: y(max * i / 4),
+              y2: y(max * i / 4),
+              stroke: "#364139",
+              strokeDasharray: "4 4"
+            }), _jsx("text", {
+              x: l - 8,
+              y: y(max * i / 4) + 4,
+              textAnchor: "end",
+              fill: "#aab7ad",
+              fontSize: "12",
+              children: nice(max * i / 4)
+            })]
+          }, i)), sides.map(side => _jsx("g", {
+            children: rows.map((p, i) => p[side] !== null ? _jsxs("g", {
+              children: [i > 0 && rows[i - 1][side] !== null && _jsx("line", {
+                x1: x(i - 1),
+                y1: y(rows[i - 1][side]),
+                x2: x(i),
+                y2: y(p[side]),
+                stroke: sideColors[side],
+                strokeWidth: "2.5"
+              }), _jsx("circle", {
+                cx: x(i),
+                cy: y(p[side]),
+                r: "4.5",
+                fill: sideColors[side],
+                children: _jsxs("title", {
+                  children: [p.date, " \xB7 ", side, ": ", nice(p[side])]
+                })
+              })]
+            }, p.date) : null)
+          }, side)), rows.map((p, i) => (rows.length <= 9 || i === rows.length - 1 || i % Math.ceil(rows.length / 7) === 0) && _jsx("text", {
+            x: x(i),
+            y: h - 8,
+            textAnchor: "middle",
+            fontSize: "12",
+            fill: "#aab7ad",
+            children: p.date.slice(5)
+          }, p.date))]
+        })
+      }), _jsx("div", {
+        className: "v5-trend-legend",
+        children: sides.map(side => _jsxs("span", {
+          children: [_jsx("i", {
+            style: {
+              background: sideColors[side]
+            }
+          }), side]
+        }, side))
+      }), _jsxs("div", {
+        className: "v5-trend-table",
+        children: [_jsxs("div", {
+          children: [_jsx("strong", {
+            children: "Date"
+          }), ['Right', 'Left', 'Both'].map(s => _jsx("strong", {
+            children: s
+          }, s))]
+        }), rows.slice(-10).reverse().map(p => _jsxs("div", {
+          children: [_jsx("span", {
+            children: p.date
+          }), ['Right', 'Left', 'Both'].map(s => _jsx("span", {
+            children: nice(p[s])
+          }, s))]
+        }, p.date))]
+      })]
+    }) : _jsx("p", {
+      className: "muted",
+      children: "No matching working sets for this comparison."
+    }), _jsxs("p", {
+      className: "muted v4-small",
+      children: ["Missing side records are not counted as zero. ", allLocations ? 'All locations combined; the same marked setup can still differ between gyms. ' : '', "Compare the same load basis. Volume is recorded load \xD7 reps, not a conversion to physical force."]
+    })]
+  });
+}
+function Preferences({
+  preferences,
+  onChange
+}) {
+  return _jsxs("section", {
+    className: "panel",
+    children: [_jsx("h2", {
+      children: "Training preferences"
+    }), _jsxs("div", {
+      className: "v5-fields",
+      children: [_jsxs("label", {
+        children: ["Weekly workout goal", _jsx("select", {
+          "aria-label": "Weekly workout goal",
+          value: preferences.weeklyGoal,
+          onChange: e => onChange({
+            ...preferences,
+            weeklyGoal: Number(e.target.value)
+          }),
+          children: [1, 2, 3, 4, 5, 6, 7].map(n => _jsxs("option", {
+            value: n,
+            children: [n, " workouts"]
+          }, n))
+        })]
+      }), _jsxs("label", {
+        children: ["Default rest duration", _jsx("select", {
+          "aria-label": "Default rest duration",
+          value: preferences.restSeconds,
+          onChange: e => onChange({
+            ...preferences,
+            restSeconds: Number(e.target.value)
+          }),
+          children: [60, 90, 120, 150, 180, 240, 300].map(n => _jsxs("option", {
+            value: n,
+            children: [n, " sec"]
+          }, n))
+        })]
+      })]
+    }), _jsx("div", {
+      className: "v4-lockline",
+      children: _jsxs("label", {
+        children: [_jsx("input", {
+          type: "checkbox",
+          checked: preferences.keepValues,
+          onChange: e => onChange({
+            ...preferences,
+            keepValues: e.target.checked
+          })
+        }), " Keep weight & reps after each set by default"]
+      })
+    }), _jsx("p", {
+      className: "muted v4-small",
+      children: "Preferences are saved on this device and included in backups."
+    })]
+  });
+}
+
+return {SetupEditor,ProfileDialog,PersonalLibrary,RoutineDialog,SessionCompare,TrainingCalendar,MuscleMap,SideTrendPanel,Preferences};})();
+const App=(()=>{const {useEffect,useMemo,useState}=react();const {localRequest}=Storage;const {LocationField,GymFilter,gymChoices,gymName,filterGym,previousPerformance,lastDraftSet,LastPerformance,RpeSelect,RestTimer,allLocations}=Training;const {muscleEmphases,emphasisOf,exerciseIdentity,readFavourites,writeFavourites,v4Library,fullBodyIds,sameV4Exercise,readResources,writeResources,setupOf,setupSummary,cleanSetup,setupChoices,readProfiles,writeProfiles,readRoutines,writeRoutines,readPreferences,writePreferences,cleanProfile,routineFromWorkout,routineExercises,inspectDraft,fillPlannedSets,workingStats}=V4;const {CoveragePanel,LibraryDialog,StrengthComparison,TrainingResources}=UI;const {SetupEditor,ProfileDialog,PersonalLibrary,RoutineDialog,SessionCompare,TrainingCalendar,MuscleMap,SideTrendPanel,Preferences}=UI5;const {Activity,CalendarDays,ChartNoAxesCombined,Check,ChevronLeft,ChevronRight,CirclePlus,Clock,Download,Dumbbell,History,LayoutDashboard,Pencil,Plus,Repeat2,Save,Search,Target,Trash2,TrendingUp,Weight,X}=Icons;const { jsx : _jsx, jsxs : _jsxs, Fragment : _Fragment }=jsxRuntime;
 const catalog = {
   "Biceps": ["Cable biceps curl – straight bar", "Cable biceps curl – rope", "Dumbbell biceps curl", "Hammer curl", "Reverse cable curl", "Single-arm cable curl"],
   "Triceps": ["Triceps pushdown", "Triceps overhead extension", "Triceps rope pushdown", "Triceps overhead rope extension", "Single-arm triceps pushdown", "Triceps straight bar pushdown"],
@@ -1188,6 +2426,7 @@ const initialEntry = () => ({
   group: "",
   name: "",
   emphasis: "",
+  setup: {},
   side: "Both",
   kg: "",
   reps: "",
@@ -1197,12 +2436,13 @@ const initialEntry = () => ({
 });
 const normalise = v => v.trim().replace(/\s+/g, " ").toLowerCase();
 const sideLabel = (side, group) => /leg|calf|calves|quad|hamstring|glute|adduct|abduct|tibialis/i.test(group) ? side === "Both" ? "Both legs" : side + " leg" : /bicep|tricep|shoulder|chest|back|forearm|arm/i.test(group) ? side === "Both" ? "Both hands" : side + " arm" : side === "Both" ? "Both sides" : side + " side";
-const sameExercise = (e, n, g, eq, side, emphasis = "") => sameV4Exercise(e, {
+const sameExercise = (e, n, g, eq, side, emphasis = "", setup = {}) => sameV4Exercise(e, {
   name: n,
   group: g,
   equipment: eq,
   side,
-  emphasis
+  emphasis,
+  setup
 });
 function uniqueNames(values) {
   const seen = new Set();
@@ -1227,12 +2467,12 @@ function addManualSets(w, entry) {
       rpe: entry.rpe
     } : {})
   }));
-  const existing = w.exercises.find(e => sameExercise(e, name, group, eq, entry.side, entry.emphasis));
+  const existing = w.exercises.find(e => sameExercise(e, name, group, eq, entry.side, entry.emphasis, entry.setup));
   return {
     ...w,
     exercises: existing ? w.exercises.map(e => e.id === existing.id ? {
       ...e,
-      sets: [...e.sets, ...sets]
+      sets: fillPlannedSets(e.sets, sets)
     } : e) : [...w.exercises, {
       id: uid(),
       name,
@@ -1242,6 +2482,7 @@ function addManualSets(w, entry) {
       ...((_entry$emphasis = entry.emphasis) !== null && _entry$emphasis !== void 0 && _entry$emphasis.trim() ? {
         emphasis: entry.emphasis.trim()
       } : {}),
+      ...setupOf(entry.setup),
       sets
     }]
   };
@@ -1275,6 +2516,9 @@ const nav = [{
 }, {
   name: "Progress",
   icon: ChartNoAxesCombined
+}, {
+  name: "Library",
+  icon: Search
 }];
 const groupColor = Object.assign(Object.create(null), {
   "Biceps": "#baf36b",
@@ -1322,11 +2566,11 @@ const blankWorkout = () => ({
 const setsOf = w => w.exercises.flatMap(e => e.sets);
 const num = v => Number(v) || 0;
 const volume = w => setsOf(w).reduce((s, x) => s + num(x.kg) * num(x.reps), 0);
-const count = w => setsOf(w).length;
+const count = w => setsOf(w).filter(s => s.kg !== "" && s.reps !== "" && s.kg != null && s.reps != null && Number.isFinite(Number(s.kg)) && num(s.kg) >= 0 && Number.isInteger(Number(s.reps)) && num(s.reps) > 0).length;
 const nice = n => n.toLocaleString("en-SG", {
   maximumFractionDigits: 2
 });
-const exerciseLabel = e => e.name + " (" + e.side + ")" + (e.equipment ? " · " + e.equipment : "") + " · " + e.group + (e.emphasis ? " / " + e.emphasis : "");
+const exerciseLabel = e => e.name + " (" + e.side + ")" + (e.equipment ? " · " + e.equipment : "") + " · " + e.group + (e.emphasis ? " / " + e.emphasis : "") + " · " + (setupSummary(e.setup) || "Setup not recorded");
 const weekStart = (d = new Date()) => {
   let x = new Date(d);
   x.setDate(x.getDate() - (x.getDay() + 6) % 7);
@@ -1341,8 +2585,11 @@ function clone(data) {
   return JSON.parse(JSON.stringify(data));
 }
 function downloadCSV(workouts) {
-  const rows = [["Date", "Workout", "Duration (min)", "Equipment", "Muscle group", "Exercise", "Side", "Set", "Type", "Weight (kg)", "Reps", "Notes", "Gym location", "RPE", "Muscle emphasis"]];
-  workouts.forEach(w => w.exercises.forEach(e => e.sets.forEach((s, i) => rows.push([w.date, w.title, String(w.duration), e.equipment || "", e.group, e.name, e.side, String(i + 1), s.type, String(s.kg), String(s.reps), w.notes, w.location || "", s.rpe == null ? "" : String(s.rpe), e.emphasis || ""]))));
+  const rows = [["Date", "Workout", "Duration (min)", "Equipment", "Muscle group", "Exercise", "Side", "Set", "Type", "Weight (kg)", "Reps", "Notes", "Gym location", "RPE", "Muscle emphasis", "Machine / model", "Attachment", "Pulley height", "Pulleys used", "Pulley ratio", "Weight basis", "Workout ID", "Exercise ID"]];
+  workouts.forEach(w => w.exercises.forEach(e => e.sets.forEach((s, i) => {
+    var _e$setup, _e$setup2, _e$setup3, _e$setup4, _e$setup5, _e$setup6;
+    return rows.push([w.date, w.title, String(w.duration), e.equipment || "", e.group, e.name, e.side, String(i + 1), s.type, String(s.kg), String(s.reps), w.notes, w.location || "", s.rpe == null ? "" : String(s.rpe), e.emphasis || "", ((_e$setup = e.setup) === null || _e$setup === void 0 ? void 0 : _e$setup.machine) || "", ((_e$setup2 = e.setup) === null || _e$setup2 === void 0 ? void 0 : _e$setup2.attachment) || "", ((_e$setup3 = e.setup) === null || _e$setup3 === void 0 ? void 0 : _e$setup3.height) || "", ((_e$setup4 = e.setup) === null || _e$setup4 === void 0 ? void 0 : _e$setup4.pulleys) || "", ((_e$setup5 = e.setup) === null || _e$setup5 === void 0 ? void 0 : _e$setup5.ratio) || "", ((_e$setup6 = e.setup) === null || _e$setup6 === void 0 ? void 0 : _e$setup6.weightBasis) || "", w.id, e.id]);
+  })));
   const csv = rows.map(r => r.map(x => '"' + x.replace(/"/g, '""') + '"').join(",")).join("\n");
   const url = URL.createObjectURL(new Blob(["\ufeff" + csv], {
     type: "text/csv;charset=utf-8"
@@ -1350,8 +2597,10 @@ function downloadCSV(workouts) {
   const a = document.createElement("a");
   a.href = url;
   a.download = "gym-workouts.csv";
+  document.body.append(a);
   a.click();
-  URL.revokeObjectURL(url);
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 const equipmentCategories = [{
   "label": "Cables and pulley",
@@ -1450,13 +2699,117 @@ function App() {
     [detail, setDetail] = useState(null),
     [confirmDelete, setConfirmDelete] = useState(null),
     [weekOffset, setWeekOffset] = useState(0);
+  const [preferences, setPreferences] = useState(() => readPreferences());
+  const [profiles, setProfiles] = useState(() => readProfiles()),
+    [routines, setRoutines] = useState(() => readRoutines()),
+    [profileDraft, setProfileDraft] = useState(null),
+    [routineDraft, setRoutineDraft] = useState(null),
+    [historyDay, setHistoryDay] = useState(""),
+    [progressPeriod, setProgressPeriod] = useState("all");
   const [favourites, setFavourites] = useState(() => readFavourites()),
-    [keepValues, setKeepValues] = useState(false),
+    [keepValues, setKeepValues] = useState(() => readPreferences().keepValues),
     [entryDirty, setEntryDirty] = useState(false),
     [equipmentEpoch, setEquipmentEpoch] = useState(0);
   const [resources, setResources] = useState(() => readResources());
   function updateResources(items) {
     setResources(writeResources(items));
+  }
+  function updatePreferences(value) {
+    try {
+      const p = writePreferences(value);
+      setPreferences(p);
+      setKeepValues(p.keepValues);
+      if (p.restSeconds !== restSeconds) {
+        setRestSeconds(p.restSeconds);
+        setRestDeadline(0);
+      }
+    } catch {
+      setError("Could not save preferences.");
+    }
+  }
+  function importPreferences(value) {
+    setPreferences(value);
+    setKeepValues(value.keepValues);
+    setRestSeconds(value.restSeconds);
+    setRestDeadline(0);
+  }
+  function saveProfile(p) {
+    if (profiles.length >= 200 && !profiles.some(x => x.id === p.id)) throw Error("Library is full.");
+    setProfiles(writeProfiles([p, ...profiles.filter(x => x.id !== p.id)]));
+    setProfileDraft(null);
+    setToast("Personal exercise saved.");
+  }
+  function removeProfile(p) {
+    if (window.confirm("Remove this personal exercise? Saved workouts are unchanged.")) {
+      try {
+        setProfiles(writeProfiles(profiles.filter(x => x.id !== p.id)));
+        setToast("Personal exercise removed.");
+      } catch {
+        setError("Could not save personal library.");
+      }
+    }
+  }
+  function saveRoutine(r) {
+    if (routines.length >= 100 && !routines.some(x => x.id === r.id)) throw Error("Routine library is full.");
+    setRoutines(writeRoutines([r, ...routines.filter(x => x.id !== r.id)]));
+    setRoutineDraft(null);
+    setToast("Routine saved.");
+  }
+  function removeRoutine(r) {
+    if (window.confirm("Remove this routine? Saved workouts are unchanged.")) {
+      try {
+        setRoutines(writeRoutines(routines.filter(x => x.id !== r.id)));
+        setToast("Routine removed.");
+      } catch {
+        setError("Could not save routines.");
+      }
+    }
+  }
+  function makeRoutine(w) {
+    const r = routineFromWorkout(w);
+    if (!r) {
+      setError("Add at least one named exercise before saving a routine.");
+      return;
+    }
+    setRoutineDraft({
+      ...r,
+      id: undefined
+    });
+  }
+  function safeToReplace() {
+    return !(draft !== null && draft !== void 0 && draft.exercises.length || draft !== null && draft !== void 0 && draft.notes || pendingEntry) || window.confirm("Replace the current unsaved workout? Saved workouts will not change.");
+  }
+  function loadRoutine(r) {
+    if (!safeToReplace()) return;
+    setDraft({
+      ...blankWorkout(),
+      title: r.name,
+      location: (draft === null || draft === void 0 ? void 0 : draft.location) || "",
+      exercises: routineExercises(r)
+    });
+    setTab("Log workout");
+    setDetail(null);
+    setEntry(initialEntry());
+    setEntryDirty(false);
+    setManualMuscle(false);
+    setEquipmentEpoch(x => x + 1);
+    setEditing({});
+    setEntryError("");
+    setEntryMessage("");
+    setToast("Routine loaded with blank planned sets.");
+  }
+  function currentProfile() {
+    const candidate = profiles.find(p => exerciseIdentity(p) === exerciseIdentity(entry));
+    return candidate || {
+      equipment: entry.equipment,
+      group: entry.group,
+      name: entry.name,
+      emphasis: entry.emphasis,
+      side: entry.side,
+      setup: entry.setup || {},
+      guide: "",
+      notes: ""
+    };
   }
   const pendingEntry = (entry.kg !== "" || entry.reps !== "") && entryDirty;
   function toggleFavourite(f) {
@@ -1487,6 +2840,7 @@ function App() {
       group: f.group,
       name: f.name,
       emphasis: f.emphasis || "",
+      setup: cleanSetup(f.setup),
       side: f.side
     });
     setEntryDirty(false);
@@ -1495,7 +2849,7 @@ function App() {
     setPicker(false);
   }
   function fullBodyTemplate() {
-    if ((draft !== null && draft !== void 0 && draft.exercises.length || pendingEntry) && !window.confirm("Replace the current unsaved workout exercises with a blank full-body template?")) return;
+    if (!safeToReplace()) return;
     setDraft({
       ...blankWorkout(),
       location: (draft === null || draft === void 0 ? void 0 : draft.location) || "",
@@ -1509,6 +2863,11 @@ function App() {
           equipment: e.equipment,
           emphasis: e.emphasis,
           side,
+          setup: cleanSetup({
+            attachment: e.attachment,
+            height: e.height,
+            pulleys: String(e.pulleys)
+          }),
           sets: [blankSet()]
         }));
       })
@@ -1523,7 +2882,7 @@ function App() {
     setEntryError("");
     setToast("Template loaded with blank sets — enter only the exercises you complete.");
   }
-  const [restSeconds, setRestSeconds] = useState(120),
+  const [restSeconds, setRestSeconds] = useState(() => readPreferences().restSeconds),
     [restDeadline, setRestDeadline] = useState(0),
     [progressLocation, setProgressLocation] = useState(null);
   function startRest() {
@@ -1551,7 +2910,18 @@ function App() {
     refresh();
     try {
       const stored = localStorage.getItem("gerald-gym-log:v1:draft");
-      if (stored) setDraft(JSON.parse(stored));
+      if (stored) {
+        const w = JSON.parse(stored);
+        setDraft(w);
+        const e = JSON.parse(localStorage.getItem("gerald-gym-log:v1:pending-entry") || "null");
+        if ((e === null || e === void 0 ? void 0 : e.draftId) === w.id && e.entry) {
+          setEntry({
+            ...initialEntry(),
+            ...e.entry
+          });
+          setEntryDirty(!!e.dirty);
+        }
+      }
     } catch {}
   }, []);
   useEffect(() => {
@@ -1562,6 +2932,18 @@ function App() {
       setError("Could not save the draft on this device. Keep this page open and check your browser storage settings.");
     }
   }, [draft, loaded]);
+  useEffect(() => {
+    if (!loaded) return;
+    try {
+      if (draft) localStorage.setItem("gerald-gym-log:v1:pending-entry", JSON.stringify({
+        draftId: draft.id,
+        entry,
+        dirty: entryDirty
+      }));else localStorage.removeItem("gerald-gym-log:v1:pending-entry");
+    } catch {
+      setError("Could not autosave the current entry on this device.");
+    }
+  }, [loaded, draft === null || draft === void 0 ? void 0 : draft.id, entry, entryDirty]);
   useEffect(() => {
     if (toast) {
       const t = setTimeout(() => setToast(""), 4000);
@@ -1623,8 +3005,8 @@ function App() {
       setEntryError("Enter a weight of 0 kg or more, a positive whole number of reps, and 1–100 sets.");
       return;
     }
-    const existing = draft.exercises.find(e => sameExercise(e, name, muscleGroup, equipment, entry.side, entry.emphasis));
-    if (existing && existing.sets.length + n > 100) {
+    const existing = draft.exercises.find(e => sameExercise(e, name, muscleGroup, equipment, entry.side, entry.emphasis, entry.setup));
+    if (existing && existing.sets.length + n - Math.min(n, existing.sets.filter(s => s.kg === "" && s.reps === "" && s.type === entry.type).length) > 100) {
       setEntryError("A single exercise can have at most 100 sets.");
       return;
     }
@@ -1651,8 +3033,8 @@ function App() {
   function repeatOne() {
     const recentSet = lastDraftSet(draft, entry);
     if (!draft || !recentSet || pendingEntry) return;
-    const current = draft.exercises.find(e => sameExercise(e, entry.name, entry.group, entry.equipment, entry.side, entry.emphasis));
-    if (!current || current.sets.length >= 100) {
+    const current = draft.exercises.find(e => sameExercise(e, entry.name, entry.group, entry.equipment, entry.side, entry.emphasis, entry.setup));
+    if (!current || current.sets.length >= 100 && !current.sets.some(s => s.kg === "" && s.reps === "" && s.type === recentSet.type)) {
       setEntryError("A single exercise can have at most 100 sets.");
       return;
     }
@@ -1688,12 +3070,14 @@ function App() {
   }
   function useEntry(e) {
     var _document$getElementB;
+    if (pendingEntry && !window.confirm("Replace the unlogged weight and reps with this exercise?")) return;
     setManualMuscle(false);
     changeEntry({
       equipment: e.equipment || "",
       group: e.group,
       name: e.name,
       emphasis: e.emphasis || "",
+      setup: cleanSetup(e.setup),
       side: e.side,
       kg: "",
       reps: "",
@@ -1707,28 +3091,23 @@ function App() {
     });
   }
   function repeat(w) {
+    const r = routineFromWorkout(w);
+    if (!r || !safeToReplace()) return;
+    setDraft({
+      ...blankWorkout(),
+      title: w.title,
+      location: w.location || "",
+      exercises: routineExercises(r)
+    });
+    setTab("Log workout");
+    setDetail(null);
     setManualMuscle(false);
     setEntry(initialEntry());
     setEntryDirty(false);
+    setEditing({});
     setEntryMessage("");
     setEntryError("");
-    setEditing({});
-    setDraft({
-      ...clone(w),
-      id: uid(),
-      date: dateString(),
-      notes: "",
-      duration: "",
-      exercises: w.exercises.map(e => ({
-        ...e,
-        sets: e.sets.map(({
-          rpe,
-          ...set
-        }) => set)
-      }))
-    });
-    go("Log workout");
-    setToast("Previous workout copied — adjust your sets before saving.");
+    setToast("Previous workout loaded as a blank plan. Enter only completed sets.");
   }
   function startTemplate(name, names) {
     setDraft(d => ({
@@ -1760,17 +3139,23 @@ function App() {
       setError("Enter a workout name, date and at least one exercise.");
       return;
     }
-    if (draft.exercises.some(e => e.sets.length === 0 || e.sets.some(s => s.kg === "" || s.reps === "" || num(s.kg) < 0 || num(s.reps) < 1 || !Number.isInteger(num(s.reps))))) {
-      setError("Enter the weight and reps for every set. For bodyweight exercises, use 0 kg.");
+    const report = inspectDraft(draft);
+    if (report.partial || report.invalid) {
+      setError("Fix incomplete or invalid set rows before saving. For bodyweight exercises, enter 0 kg.");
       return;
     }
+    if (!report.exercises.length) {
+      setError("Log at least one completed set before saving.");
+      return;
+    }
+    if (report.empty && !window.confirm("Skip " + report.empty + " entirely blank planned set(s) and save only completed sets?")) return;
     setBusy(true);
     try {
       const w = {
         ...draft,
         title: draft.title.trim(),
         duration: num(draft.duration),
-        exercises: draft.exercises.map(e => ({
+        exercises: report.exercises.map(e => ({
           ...e,
           sets: e.sets.map(s => ({
             ...s,
@@ -1840,7 +3225,9 @@ function App() {
   }, [thisWeek]);
   const locationOptions = gymChoices(workouts),
     locationChoice = progressLocation === allLocations || locationOptions.includes(progressLocation) ? progressLocation : locationOptions[0] || "";
-  const filteredWorkouts = filterGym(workouts, locationChoice);
+  const progressDays = Number(progressPeriod),
+    progressFrom = progressPeriod === "all" ? "" : addDays(dateString(), -progressDays + 1);
+  const filteredWorkouts = filterGym(workouts, locationChoice).filter(w => !progressFrom || w.date >= progressFrom);
   const allExercises = Array.from(new Set(filteredWorkouts.flatMap(w => w.exercises.map(exerciseLabel)))).sort();
   const activeExercise = allExercises.includes(selected) ? selected : allExercises[0] || "";
   const activeRecord = filteredWorkouts.flatMap(w => w.exercises).find(e => exerciseLabel(e) === activeExercise);
@@ -1862,7 +3249,7 @@ function App() {
     }));
     return [...map.values()].filter(p => p.sets > 0).sort((a, b) => a.date.localeCompare(b.date));
   }, [filteredWorkouts, activeExercise]);
-  const history = workouts.filter(w => (w.title + " " + w.date + " " + gymName(w) + " " + w.exercises.map(exerciseLabel).join(" ")).toLowerCase().includes(filter.toLowerCase()));
+  const history = workouts.filter(w => (!historyDay || w.date === historyDay) && (w.title + " " + w.date + " " + gymName(w) + " " + w.exercises.map(exerciseLabel).join(" ")).toLowerCase().includes(filter.toLowerCase()));
   const exerciseCount = workouts.reduce((n, w) => n + w.exercises.length, 0);
   const today = new Date();
   const dateLabel = today.toLocaleDateString("en-SG", {
@@ -1917,7 +3304,7 @@ function App() {
           children: ["GYM", _jsx("span", {
             children: "LOG"
           }), _jsx("small", {
-            children: "TRAINING JOURNAL \xB7 V4.1"
+            children: "TRAINING JOURNAL \xB7 V5"
           })]
         })]
       }), _jsx("div", {
@@ -1942,13 +3329,13 @@ function App() {
             size: 22
           }), _jsx("strong", {
             children: "Weekly goal"
-          }), _jsx("span", {
-            children: "3 workouts a week"
+          }), _jsxs("span", {
+            children: [preferences.weeklyGoal, " workouts a week"]
           }), _jsx("div", {
             className: "small-progress",
             children: _jsx("i", {
               style: {
-                width: Math.min(100, workouts.filter(w => w.date >= currentWeek && w.date <= addDays(currentWeek, 6)).length / 3 * 100) + "%"
+                width: Math.min(100, workouts.filter(w => w.date >= currentWeek && w.date <= addDays(currentWeek, 6)).length / preferences.weeklyGoal * 100) + "%"
               }
             })
           })]
@@ -1981,7 +3368,7 @@ function App() {
               children: "LOG"
             }), _jsx("span", {
               className: "v4-version",
-              children: "V4.1"
+              children: "V5"
             })]
           })]
         }), _jsxs("div", {
@@ -2061,7 +3448,10 @@ function App() {
             workouts: workouts,
             onImported: setWorkouts,
             onFavourites: setFavourites,
-            onResources: setResources
+            onResources: setResources,
+            onProfiles: setProfiles,
+            onRoutines: setRoutines,
+            onPreferences: importPreferences
           }), _jsxs("section", {
             className: "panel v4-quick-fav",
             children: [_jsxs("div", {
@@ -2077,10 +3467,16 @@ function App() {
               children: [_jsx(Search, {
                 size: 17
               }), " Browse exercises"]
+            }), _jsx("button", {
+              type: "button",
+              className: "secondary",
+              onClick: () => go("Library"),
+              children: "My exercises & routines"
             })]
           }), _jsx(TrainingResources, {
             resources: resources,
-            onResources: updateResources
+            onResources: updateResources,
+            initialExpanded: false
           }), _jsxs("div", {
             className: "section-line",
             children: [_jsx("h2", {
@@ -2121,18 +3517,18 @@ function App() {
                 }), " Workouts"]
               }), _jsxs("div", {
                 className: "stat-value",
-                children: [thisWeek.length, _jsx("span", {
-                  children: " / 3"
+                children: [thisWeek.length, _jsxs("span", {
+                  children: [" / ", preferences.weeklyGoal]
                 })]
               }), _jsx("div", {
                 className: "meter",
                 children: _jsx("i", {
                   style: {
-                    width: Math.min(thisWeek.length / 3 * 100, 100) + "%"
+                    width: Math.min(thisWeek.length / preferences.weeklyGoal * 100, 100) + "%"
                   }
                 })
               }), _jsxs("small", {
-                children: [Math.max(0, 3 - thisWeek.length), " remaining to your goal"]
+                children: [Math.max(0, preferences.weeklyGoal - thisWeek.length), " remaining to your goal"]
               })]
             }), _jsxs("div", {
               className: "stat",
@@ -2278,6 +3674,15 @@ function App() {
           }), _jsx(CoveragePanel, {
             workouts: thisWeek,
             title: "Weekly muscle coverage"
+          }), _jsx(MuscleMap, {
+            workouts: workouts
+          }), _jsx(TrainingCalendar, {
+            workouts: workouts,
+            onDate: date => {
+              setFilter("");
+              setHistoryDay(date);
+              go("History");
+            }
           }), _jsxs("section", {
             className: "panel recent",
             children: [_jsxs("div", {
@@ -2329,7 +3734,7 @@ function App() {
               className: "secondary",
               disabled: busy,
               onClick: () => {
-                if (!draft.exercises.length || window.confirm("Discard this unsaved workout?")) {
+                if (safeToReplace()) {
                   setDraft(blankWorkout());
                   setManualMuscle(false);
                   setEntry(initialEntry());
@@ -2388,6 +3793,25 @@ function App() {
               }, draft.id)]
             })]
           }), _jsxs("section", {
+            className: "panel v5-session-shortcuts",
+            children: [_jsxs("div", {
+              children: [_jsx("h2", {
+                children: "Routines"
+              }), _jsx("p", {
+                children: "Load a plan or save the current exercise list."
+              })]
+            }), _jsx("button", {
+              type: "button",
+              className: "secondary small",
+              onClick: () => go("Library"),
+              children: "My routines"
+            }), draft.exercises.length > 0 && _jsx("button", {
+              type: "button",
+              className: "secondary small",
+              onClick: () => makeRoutine(draft),
+              children: "Save as routine"
+            })]
+          }), _jsxs("section", {
             className: "panel manual-panel",
             id: "manual-entry",
             children: [_jsxs("div", {
@@ -2416,7 +3840,8 @@ function App() {
                   value: entry.equipment,
                   suggestions: equipmentSuggestions,
                   onChange: equipment => changeEntry({
-                    equipment
+                    equipment,
+                    setup: {}
                   })
                 }, draft.id + ":" + equipmentEpoch), _jsxs("label", {
                   children: ["Muscle group", _jsxs("select", {
@@ -2503,9 +3928,34 @@ function App() {
                     }, v))
                   })]
                 })]
+              }), _jsx(SetupEditor, {
+                value: entry.setup || {},
+                onChange: setup => changeEntry({
+                  setup
+                }),
+                suggestions: setupChoices(workouts, profiles, entry.equipment, draft.location)
               }), _jsxs("div", {
                 className: "v4-quick-fav",
                 children: [_jsx("button", {
+                  type: "button",
+                  className: "secondary small",
+                  disabled: !entry.equipment.trim() || !entry.group.trim() || !entry.name.trim(),
+                  onClick: () => setProfileDraft(currentProfile()),
+                  children: "Save personal exercise"
+                }), profiles.length > 0 && _jsxs("select", {
+                  "aria-label": "Choose personal exercise",
+                  value: "",
+                  onChange: e => {
+                    if (e.target.value !== "") useFavourite(profiles[Number(e.target.value)]);
+                  },
+                  children: [_jsx("option", {
+                    value: "",
+                    children: "Load personal exercise\u2026"
+                  }), profiles.map((p, i) => _jsxs("option", {
+                    value: i,
+                    children: [p.name, " \xB7 ", p.side, " ", setupSummary(p.setup)]
+                  }, p.id))]
+                }), _jsx("button", {
                   type: "button",
                   className: "secondary small",
                   disabled: !entry.equipment.trim() || !entry.group.trim() || !entry.name.trim(),
@@ -2541,6 +3991,20 @@ function App() {
                     children: sideLabel(side, entry.group)
                   }, side))
                 })]
+              }), profiles.filter(p => exerciseIdentity(p) === exerciseIdentity(entry)).map(p => _jsxs("div", {
+                className: "v5-profile-guide",
+                children: [p.guide && _jsx("a", {
+                  href: p.guide,
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                  children: "\u2197 Personal exercise guide"
+                }), p.notes && _jsx("p", {
+                  children: p.notes
+                })]
+              }, p.id)), _jsx(SessionCompare, {
+                workouts: workouts,
+                draft: draft,
+                entry: entry
               }), _jsx(LastPerformance, {
                 previous: previousPerformance(workouts, draft, entry),
                 last: lastDraftSet(draft, entry),
@@ -2607,7 +4071,10 @@ function App() {
                     type: "checkbox",
                     checked: keepValues,
                     onChange: ev => {
-                      setKeepValues(ev.target.checked);
+                      updatePreferences({
+                        ...preferences,
+                        keepValues: ev.target.checked
+                      });
                       if (!ev.target.checked && !pendingEntry) setEntry(e => ({
                         ...e,
                         kg: "",
@@ -2682,7 +4149,10 @@ function App() {
             seconds: restSeconds,
             deadline: restDeadline,
             onDuration: seconds => {
-              setRestSeconds(seconds);
+              updatePreferences({
+                ...preferences,
+                restSeconds: seconds
+              });
               setRestDeadline(0);
             },
             onStart: startRest,
@@ -2712,29 +4182,18 @@ function App() {
               children: "No sets logged yet"
             }), _jsx("p", {
               children: "Add your completed sets using the form above."
-            }), _jsxs("details", {
-              className: "routine-options",
-              children: [_jsx("summary", {
-                children: "Or use a workout template"
-              }), _jsxs("div", {
-                className: "templates",
-                children: [_jsx("button", {
-                  className: "primary small",
-                  onClick: fullBodyTemplate,
-                  children: "Full body \xB7 one pulley"
-                }), _jsx("button", {
-                  className: "secondary",
-                  onClick: () => startTemplate("Arms", ["Cable biceps curl – straight bar", "Cable biceps curl – rope", "Triceps rope pushdown", "Triceps overhead rope extension"]),
-                  children: "Arms"
-                }), _jsx("button", {
-                  className: "secondary",
-                  onClick: () => startTemplate("Upper body", ["Lat pulldown", "Chest press", "Shoulder press", "Seated cable row"]),
-                  children: "Upper body"
-                }), _jsx("button", {
-                  className: "secondary",
-                  onClick: () => startTemplate("Legs", ["Squat", "Leg press", "Leg extension", "Calf raise"]),
-                  children: "Legs"
-                })]
+            }), _jsxs("div", {
+              className: "templates",
+              children: [_jsx("button", {
+                type: "button",
+                className: "primary small",
+                onClick: fullBodyTemplate,
+                children: "Full body \xB7 one pulley"
+              }), _jsx("button", {
+                type: "button",
+                className: "secondary small",
+                onClick: () => go("Library"),
+                children: "My routines"
               })]
             })]
           }), groupedEntries(draft.exercises).map(section => _jsxs("section", {
@@ -2754,7 +4213,7 @@ function App() {
                 children: [_jsx("h2", {
                   children: section.equipment
                 }), _jsxs("p", {
-                  children: [section.group, " \xB7 ", section.exercises.reduce((n, e) => n + e.sets.length, 0), " sets"]
+                  children: [section.group, " \xB7 ", section.exercises.reduce((n, e) => n + e.sets.filter(s => s.kg !== "" && s.reps !== "").length, 0), " completed sets"]
                 })]
               })]
             }), section.exercises.map(e => {
@@ -2770,6 +4229,9 @@ function App() {
                     }), e.emphasis && _jsx("p", {
                       className: "v4-emphasis-text",
                       children: e.emphasis
+                    }), setupSummary(e.setup) && _jsx("p", {
+                      className: "v5-setup-summary",
+                      children: setupSummary(e.setup)
                     }), _jsx("span", {
                       className: "side-pill",
                       children: sideLabel(e.side, e.group)
@@ -2817,7 +4279,58 @@ function App() {
                     })]
                   }, i))
                 }) : _jsxs(_Fragment, {
-                  children: [_jsxs("div", {
+                  children: [_jsxs("details", {
+                    className: "v5-edit-details",
+                    children: [_jsx("summary", {
+                      children: "Edit exercise details"
+                    }), _jsxs("div", {
+                      className: "v5-fields",
+                      children: [_jsxs("label", {
+                        children: ["Equipment", _jsx("input", {
+                          maxLength: 100,
+                          value: e.equipment || "",
+                          onChange: ev => modify(e.id, x => ({
+                            ...x,
+                            equipment: ev.target.value
+                          }))
+                        })]
+                      }), _jsxs("label", {
+                        children: ["Muscle group", _jsx("input", {
+                          maxLength: 80,
+                          value: e.group,
+                          onChange: ev => modify(e.id, x => ({
+                            ...x,
+                            group: ev.target.value
+                          }))
+                        })]
+                      }), _jsxs("label", {
+                        children: ["Exercise", _jsx("input", {
+                          maxLength: 100,
+                          value: e.name,
+                          onChange: ev => modify(e.id, x => ({
+                            ...x,
+                            name: ev.target.value
+                          }))
+                        })]
+                      }), _jsxs("label", {
+                        children: ["Emphasis", _jsx("input", {
+                          maxLength: 80,
+                          value: e.emphasis || "",
+                          onChange: ev => modify(e.id, x => ({
+                            ...x,
+                            emphasis: ev.target.value
+                          }))
+                        })]
+                      })]
+                    }), _jsx(SetupEditor, {
+                      initialOpen: true,
+                      value: e.setup || {},
+                      onChange: setup => modify(e.id, x => ({
+                        ...x,
+                        setup
+                      }))
+                    })]
+                  }), _jsxs("div", {
                     className: "side-select",
                     children: [_jsx("span", {
                       children: "Side"
@@ -2919,10 +4432,13 @@ function App() {
                     }, i))]
                   }), _jsxs("button", {
                     className: "add-set",
+                    disabled: e.sets.length >= 100,
                     onClick: () => modify(e.id, x => ({
                       ...x,
                       sets: [...x.sets, x.sets.length ? {
-                        ...x.sets[x.sets.length - 1]
+                        kg: "",
+                        reps: "",
+                        type: x.sets[x.sets.length - 1].type
                       } : blankSet()]
                     })),
                     children: [_jsx(Plus, {
@@ -2950,7 +4466,7 @@ function App() {
             className: "save-footer",
             children: [_jsxs("div", {
               children: [_jsxs("strong", {
-                children: [draft.exercises.length, " exercises \xB7 ", count(draft), " sets"]
+                children: [draft.exercises.length, " exercises \xB7 ", count(draft), " completed sets"]
               }), _jsxs("span", {
                 children: [nice(volume(draft)), " kg total volume"]
               })]
@@ -2987,7 +4503,10 @@ function App() {
             workouts: workouts,
             onImported: setWorkouts,
             onFavourites: setFavourites,
-            onResources: setResources
+            onResources: setResources,
+            onProfiles: setProfiles,
+            onRoutines: setRoutines,
+            onPreferences: importPreferences
           }), _jsxs("div", {
             className: "stats three",
             children: [_jsxs("div", {
@@ -3026,12 +4545,23 @@ function App() {
                 })]
               })]
             })]
+          }), _jsx(TrainingCalendar, {
+            workouts: workouts,
+            onDate: date => {
+              setHistoryDay(date);
+              setFilter("");
+            }
           }), _jsxs("section", {
             className: "panel",
             children: [_jsxs("div", {
               className: "panel-head",
               children: [_jsx("h2", {
-                children: "All workouts"
+                children: historyDay ? "Workouts on " + fmtDate(historyDay) : "All workouts"
+              }), historyDay && _jsx("button", {
+                type: "button",
+                className: "secondary small",
+                onClick: () => setHistoryDay(""),
+                children: "Show all dates"
               }), _jsxs("div", {
                 className: "search",
                 children: [_jsx(Search, {
@@ -3076,27 +4606,49 @@ function App() {
                 children: "Track how your strength changes over time."
               })]
             })
-          }), allExercises.length ? _jsxs(_Fragment, {
-            children: [_jsxs("section", {
-              className: "panel progress-filters",
-              children: [_jsx(GymFilter, {
-                workouts: workouts,
-                value: locationChoice,
-                onChange: value => {
-                  setProgressLocation(value);
-                  setSelected("");
-                }
-              }), _jsxs("label", {
-                className: "exercise-select",
-                children: ["Choose exercise", _jsx("select", {
-                  value: activeExercise,
-                  onChange: e => setSelected(e.target.value),
-                  children: allExercises.map(e => _jsx("option", {
-                    children: e
-                  }, e))
+          }), _jsxs("section", {
+            className: "panel progress-filters",
+            children: [_jsx(GymFilter, {
+              workouts: workouts,
+              value: locationChoice,
+              onChange: value => {
+                setProgressLocation(value);
+                setSelected("");
+              }
+            }), _jsxs("label", {
+              children: ["Period", _jsxs("select", {
+                "aria-label": "Progress period",
+                value: progressPeriod,
+                onChange: e => setProgressPeriod(e.target.value),
+                children: [_jsx("option", {
+                  value: "all",
+                  children: "All time"
+                }), _jsx("option", {
+                  value: "30",
+                  children: "Last 30 days"
+                }), _jsx("option", {
+                  value: "90",
+                  children: "Last 90 days"
+                }), _jsx("option", {
+                  value: "365",
+                  children: "Last year"
                 })]
               })]
-            }), _jsxs("div", {
+            }), _jsxs("label", {
+              className: "exercise-select",
+              children: ["Choose exercise", _jsxs("select", {
+                value: activeExercise,
+                onChange: e => setSelected(e.target.value),
+                children: [!allExercises.length && _jsx("option", {
+                  value: "",
+                  children: "No records in this period"
+                }), allExercises.map(e => _jsx("option", {
+                  children: e
+                }, e))]
+              })]
+            })]
+          }), allExercises.length ? _jsxs(_Fragment, {
+            children: [_jsxs("div", {
               className: "stats three",
               children: [_jsxs("div", {
                 className: "stat",
@@ -3157,7 +4709,11 @@ function App() {
                   children: "No working sets logged for this exercise yet."
                 })
               })]
-            }), _jsx(StrengthComparison, {
+            }), _jsx(SideTrendPanel, {
+              workouts: filteredWorkouts,
+              exercise: activeRecord,
+              allLocations: locationChoice === allLocations
+            }, activeExercise), _jsx(StrengthComparison, {
               workouts: filteredWorkouts,
               exercise: activeRecord,
               allLocations: locationChoice === allLocations
@@ -3208,8 +4764,47 @@ function App() {
               }), " Log workout"]
             })]
           })]
+        }), tab === "Library" && _jsxs(_Fragment, {
+          children: [_jsxs("div", {
+            className: "page-heading",
+            children: [_jsxs("div", {
+              children: [_jsx("h1", {
+                children: "Training library"
+              }), _jsx("p", {
+                children: "Manage your exercises, workout routines and references."
+              })]
+            }), _jsx("button", {
+              type: "button",
+              className: "secondary",
+              onClick: () => setPicker(true),
+              children: "Browse cable exercises"
+            })]
+          }), _jsx(PersonalLibrary, {
+            profiles: profiles,
+            routines: routines,
+            onUseProfile: useFavourite,
+            onEditProfile: setProfileDraft,
+            onDeleteProfile: removeProfile,
+            onNewProfile: () => setProfileDraft({
+              side: "Both",
+              setup: {}
+            }),
+            onLoadRoutine: loadRoutine,
+            onEditRoutine: setRoutineDraft,
+            onDeleteRoutine: removeRoutine,
+            onNewRoutine: () => setRoutineDraft({
+              name: "",
+              exercises: []
+            })
+          }), _jsx(TrainingResources, {
+            resources: resources,
+            onResources: updateResources
+          }), _jsx(Preferences, {
+            preferences: preferences,
+            onChange: updatePreferences
+          })]
         }), _jsxs("footer", {
-          children: ["GYMLOG V4.1 ", _jsx("span", {
+          children: ["GYMLOG V5 ", _jsx("span", {
             children: "\u2022"
           }), " Saved on this device ", _jsx("span", {
             children: "\u2022"
@@ -3269,6 +4864,9 @@ function App() {
             className: "detail-ex",
             children: [_jsxs("h3", {
               children: [e.name, " \xB7 ", sideLabel(e.side, e.group)]
+            }), setupSummary(e.setup) && _jsx("p", {
+              className: "v5-setup-summary",
+              children: setupSummary(e.setup)
             }), _jsxs("p", {
               children: [e.equipment ? e.equipment + " · " : "", e.group, e.emphasis ? " · " + e.emphasis : ""]
             }), e.sets.map((s, i) => _jsxs("div", {
@@ -3291,8 +4889,15 @@ function App() {
             })]
           })]
         }), _jsxs("div", {
-          className: "modal-actions",
-          children: [_jsxs("button", {
+          className: "modal-actions v5-history-actions",
+          children: [_jsx("button", {
+            className: "secondary",
+            onClick: () => {
+              makeRoutine(detail);
+              setDetail(null);
+            },
+            children: "Save as routine"
+          }), _jsxs("button", {
             className: "secondary",
             onClick: () => {
               setConfirmDelete(detail);
@@ -3304,6 +4909,7 @@ function App() {
           }), _jsxs("button", {
             className: "secondary",
             onClick: () => {
+              if (!safeToReplace()) return;
               setManualMuscle(false);
               setEntry(initialEntry());
               setEntryDirty(false);
@@ -3325,6 +4931,17 @@ function App() {
           })]
         })]
       })
+    }), profileDraft && _jsx(ProfileDialog, {
+      initial: profileDraft,
+      profiles: profiles,
+      onClose: () => setProfileDraft(null),
+      onSave: saveProfile
+    }), routineDraft && _jsx(RoutineDialog, {
+      initial: routineDraft,
+      profiles: profiles,
+      routines: routines,
+      onClose: () => setRoutineDraft(null),
+      onSave: saveRoutine
     }), confirmDelete && _jsx("div", {
       className: "overlay",
       children: _jsxs("div", {
