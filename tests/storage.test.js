@@ -44,3 +44,22 @@ test('CSV migration keeps weights, sides, decimal values and quoted notes',()=>{
  assert.equal(parsed[0].notes,'Notes, with "quotes"\nand a newline');
  const s=memory();assert.equal(mergeWorkouts(parsed,s).added,1);assert.equal(mergeWorkouts(parseGymCSV(csv),s).added,0);
 });
+
+test('new optional location and RPE survive local storage and JSON backup',()=>{
+ const s=memory();const newWorkout=structuredClone(record);
+ newWorkout.location='Example Gym A';newWorkout.exercises[0].sets[0].rpe=8;
+ saveWorkout(newWorkout,s);
+ assert.equal(readWorkouts(s)[0].location,'Example Gym A');
+ assert.equal(readWorkouts(s)[0].exercises[0].sets[0].rpe,8);
+ const backup=parseBackup(backupJSON(readWorkouts(s)));
+ assert.deepEqual(backup,[newWorkout]);
+ const invalid=structuredClone(newWorkout);invalid.exercises[0].sets[0].rpe=11;
+ assert.throws(()=>saveWorkout(invalid,s));
+});
+test('extended CSV supports location and RPE and old backups remain compatible',()=>{
+ const header=['Date','Workout','Duration (min)','Equipment','Muscle group','Exercise','Side','Set','Type','Weight (kg)','Reps','Notes','Gym location','RPE'];
+ const rows=[header,[record.date,'Synthetic',90,'Cable','Triceps','Rope','Right',1,'Working',11,12,'','Example Gym A',8]];
+ const csv=rows.map(row=>row.map(v=>'"'+v+'"').join(',')).join('\n');
+ const parsed=parseGymCSV(csv);assert.equal(parsed[0].location,'Example Gym A');assert.equal(parsed[0].exercises[0].sets[0].rpe,8);
+ assert.equal(parseBackup(backupJSON([record]))[0].location,undefined);
+});
