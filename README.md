@@ -26,6 +26,26 @@ npm install, or paid backend is needed to publish or use the app.
 
 Official instructions: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
 
+## Training upgrade (v3)
+
+- Select a gym location (optional, with a custom option).
+- Select equipment and muscle group and manually type the exercise or attachment.
+- Enter weight, reps, sets and optionally RPE (1–10).
+- The previous-matching-session shortcut uses the same gym, equipment, muscle,
+  exercise name and side. It fills weight and repetitions, not a previous RPE.
+- After logging a set, **Repeat last set** adds one more matching set without
+  retyping weight or reps. Choose a fresh effort rating first if desired.
+- The rest timer starts automatically after Add set / Repeat last set and
+  defaults to 120 seconds. Select a different duration, restart or reset it.
+  A visible countdown is provided, not a background notification.
+- In Progress, filter by gym. All locations can be combined explicitly.
+- Data & backup is now on Dashboard as well as History.
+
+Gym location and effort are optional in old records. The new app keeps the
+same local storage key and accepts original JSON and CSV backups, while its
+new backups include location and RPE. Save/download a JSON backup before
+upgrading and do not clear the browser's website data.
+
 ## Use on iPhone
 
 Open the GitHub Pages address in Safari. You can use Safari's Share menu
@@ -71,6 +91,7 @@ identical workout content; they do not replace existing workouts.
 - `main.js` and `assets/`: bundled UI, React, React DOM and icons.
 - `local-storage.js`: validated device-only persistence and import/export.
 - `backup-panel.js`: backup controls.
+- `workout-tools.js`: gym, previous performance, RPE and rest timer controls.
 - `source/App.tsx`: editable reference of the UI for future rebuilds.
   It is not loaded by the live page; changes to it alone do not change the
   deployed app. The currently hosted files are the prebuilt JS modules.

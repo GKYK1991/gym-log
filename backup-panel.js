@@ -1,5 +1,5 @@
 import { i as react } from './assets/framework-D_rUT4EX.js';
-import { backupJSON, parseBackup, parseGymCSV, mergeWorkouts, readWorkouts } from './local-storage.js';
+import { backupJSON, parseBackup, parseGymCSV, mergeWorkouts, readWorkouts } from './local-storage.js?v=training-3';
 const {createElement:h,useRef,useState}=react();
 export default function BackupPanel({workouts,onImported}) {
   const fileRef=useRef(null),[message,setMessage]=useState(''),[error,setError]=useState(false);

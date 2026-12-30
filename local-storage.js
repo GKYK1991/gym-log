@@ -14,7 +14,7 @@ const types = ['Working','Warm-up'];
 
 export function validateWorkout(w) {
   if (!w || !isText(w.id,100,1) || !validDate(w.date) || !isText(w.title,100,1) ||
-      !isNum(w.duration,0,1440,true) || !isText(w.notes,3000) ||
+      !isNum(w.duration,0,1440,true) || !isText(w.notes,3000) || (w.location!=null&&!isText(w.location,100)) ||
       !Array.isArray(w.exercises) || !w.exercises.length || w.exercises.length>100)
     fail('Invalid workout: check the date, title, duration and exercises.');
   const exerciseIds = new Set();
@@ -25,13 +25,13 @@ export function validateWorkout(w) {
       fail('Invalid exercise: check its name, muscle group, side and sets.');
     exerciseIds.add(e.id);
     const sets=e.sets.map(s=>{
-      if (!s||!isNum(s.kg,0,10000)||!isNum(s.reps,1,10000,true)||!types.includes(s.type))
+      if (!s||!isNum(s.kg,0,10000)||!isNum(s.reps,1,10000,true)||!types.includes(s.type)||(s.rpe!=null&&s.rpe!==""&&!isNum(s.rpe,1,10,true)))
         fail('Invalid set: weight must be 0–10,000 kg and reps must be a positive whole number.');
-      return {kg:s.kg,reps:s.reps,type:s.type};
+      return {kg:s.kg,reps:s.reps,type:s.type,...(s.rpe!=null&&s.rpe!==""?{rpe:s.rpe}:{})};
     });
     return {id:e.id,name:e.name,group:e.group,equipment:e.equipment||'',side:e.side,sets};
   });
-  return {id:w.id,date:w.date,title:w.title,duration:w.duration,notes:w.notes,exercises};
+  return {id:w.id,date:w.date,title:w.title,duration:w.duration,notes:w.notes,...(w.location?.trim()?{location:w.location.trim()}:{}),exercises};
 }
 export function validateWorkouts(records) {
   if (!Array.isArray(records)||records.length>LIMIT) fail('Invalid workout backup.');
@@ -105,17 +105,18 @@ export function parseCSV(text) {
 export function parseGymCSV(text) {
   const rows=parseCSV(text);
   const expected=['Date','Workout','Duration (min)','Equipment','Muscle group','Exercise','Side','Set','Type','Weight (kg)','Reps','Notes'];
-  if(!rows.length || expected.some((v,i)=>rows[0][i]!==v) || rows[0].length!==expected.length)
-    fail('Use the CSV exported by your Gym Log (12 matching columns).');
+  const extended=rows[0]?.length===14&&rows[0][12]==='Gym location'&&rows[0][13]==='RPE';
+  if(!rows.length || expected.some((v,i)=>rows[0][i]!==v) || (!extended&&rows[0].length!==expected.length))
+    fail('Use a CSV exported by Gym Log (original or extended columns).');
   const workouts=[];let workout,exercise,sessionKey,exerciseKey;
   for(const row of rows.slice(1)){
-    if(row.length!==12)fail('Invalid CSV row: expected 12 columns.');
-    const [date,title,duration,equipment,group,name,side,setNumber,type,kg,reps,notes]=row;
-    const wk=JSON.stringify([date,title,duration,notes]),ek=JSON.stringify([equipment,group,name,side]);
+    if(row.length!==(extended?14:12))fail('Invalid CSV row: unexpected column count.');
+    const [date,title,duration,equipment,group,name,side,setNumber,type,kg,reps,notes,location="",rpe=""]=row;
+    const wk=JSON.stringify([date,title,duration,notes,location]),ek=JSON.stringify([equipment,group,name,side]);
     const n=Number(setNumber);
     if(!setNumber.trim()||!kg.trim()||!reps.trim()||!Number.isInteger(n)||n<1)fail('CSV contains an invalid set.');
     if(!workout||sessionKey!==wk||(n===1&&workout.exercises.some(e=>JSON.stringify([e.equipment,e.group,e.name,e.side])===ek))){
-      workout={id:id(),date,title,duration:duration===''?0:Number(duration),notes,exercises:[]};
+      workout={id:id(),date,title,duration:duration===''?0:Number(duration),notes,...(location?{location}:{}),exercises:[]};
       workouts.push(workout);sessionKey=wk;exercise=null;exerciseKey=null;
     }
     if(!exercise||exerciseKey!==ek||n===1){
@@ -123,12 +124,12 @@ export function parseGymCSV(text) {
       exercise={id:id(),equipment,group,name,side,sets:[]};workout.exercises.push(exercise);exerciseKey=ek;
     }
     if(n!==exercise.sets.length+1)fail('CSV contains a missing or duplicate set number.');
-    exercise.sets.push({type,kg:Number(kg),reps:Number(reps)});
+    exercise.sets.push({type,kg:Number(kg),reps:Number(reps),...(rpe.trim()?{rpe:Number(rpe)}:{})});
   }
   return validateWorkouts(workouts);
 }
 function signature(w){
-  return JSON.stringify([w.date,w.title,w.duration,w.notes,w.exercises.map(e=>[e.equipment||'',e.group,e.name,e.side,e.sets.map(s=>[s.kg,s.reps,s.type])])]);
+  return JSON.stringify([w.date,w.title,w.duration,w.notes,w.location||"",w.exercises.map(e=>[e.equipment||'',e.group,e.name,e.side,e.sets.map(s=>[s.kg,s.reps,s.type,s.rpe??null])])]);
 }
 // Merge without replacing existing workouts: duplicate IDs or identical content
 // are skipped, so an accidental repeated import doesn't duplicate records.
